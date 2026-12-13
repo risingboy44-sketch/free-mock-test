@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Mock Test | Online Practice Tests</title>
+<meta name="description" content="Practice competitive examinations with free online mock tests for RRB JE, ISRO, DRDO and Mechanical Engineering.">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#182337}
+a{text-decoration:none;color:inherit}
+header{background:#102e57;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:21px;font-weight:800;letter-spacing:.3px}
+.logo span{color:#65b5ff}
+nav{display:flex;gap:20px;font-size:14px}
+nav a:hover{color:#65b5ff}
+.hero{background:linear-gradient(130deg,#102e57,#205b9b);color:white;text-align:center;padding:55px 18px 45px}
+.hero h1{font-size:34px;margin:0 0 13px}
+.hero p{color:#d9e9fb;line-height:1.6;margin:0 auto 24px;max-width:600px}
+.search{max-width:550px;margin:auto;display:flex;background:white;border-radius:8px;overflow:hidden;padding:5px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;font-size:15px}
+.search button{background:#2878e8;color:white;border:0;padding:0 20px;border-radius:5px;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:30px 17px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.section-title h2{font-size:23px;margin:0}
+.section-title a{font-size:13px;color:#2878e8}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:white;border:1px solid #e4e9f1;border-radius:9px;padding:18px 10px;text-align:center;font-weight:bold;font-size:14px;cursor:pointer}
+.category .symbol{font-size:25px;display:block;margin-bottom:9px}
+.category:hover{border-color:#2878e8;transform:translateY(-2px)}
+.exam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exam-card{background:white;border:1px solid #e4e9f1;border-radius:10px;padding:19px;display:flex;flex-direction:column;gap:11px}
+.exam-card h3{font-size:18px;margin:0}
+.exam-card p{font-size:13px;color:#66758a;margin:0;line-height:1.5}
+.tag{font-size:11px;font-weight:bold;color:#16834c;background:#e7f7ed;padding:5px 9px;border-radius:20px;width:max-content}
+.tag.soon{color:#93641b;background:#fff4dc}
+.start{display:block;text-align:center;background:#2878e8;color:white;padding:11px;border-radius:6px;font-size:14px;font-weight:bold;margin-top:auto}
+.start:hover{background:#185fbe}
+.start.disabled{background:#e5eaf1;color:#8792a2;pointer-events:none}
+.empty{text-align:center;color:#65748a;padding:25px;display:none}
+.about{background:#eaf1fa;border-radius:10px;padding:24px;margin-top:35px;line-height:1.7}
+footer{background:#102e57;color:#d5e1f0;text-align:center;padding:24px 15px;font-size:13px;margin-top:35px}
+footer strong{color:white}
+@media(max-width:700px){
+ header{padding:15px;flex-wrap:wrap}
+ nav{width:100%;justify-content:space-between;gap:8px;font-size:12px}
+ .hero{padding:43px 15px}
+ .hero h1{font-size:28px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .exam-grid{grid-template-columns:1fr}
+ .container{padding:25px 13px}
+ .section-title h2{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">FREE <span>MOCK TEST</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#exams">All Exams</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Prepare. Practice. Succeed.</h1>
+<p>Practice competitive examinations with free online mock tests. Improve your speed, accuracy and confidence.</p>
+<div class="search">
+<input type="search" id="searchInput" placeholder="Search your examination...">
+<button onclick="searchExams()">Search</button>
+</div>
+</section>
+
+<div class="container" id="categories">
+<div class="section-title">
+<h2>Exam Categories</h2>
+</div>
+
+<div class="categories">
+<div class="category" onclick="filterCategory('Mechanical Engineering')">
+<span class="symbol">⚙️</span>Mechanical
+</div>
+<div class="category" onclick="filterCategory('General Aptitude')">
+<span class="symbol">🧮</span>General Aptitude
+</div>
+<div class="category" onclick="filterCategory('General Awareness')">
+<span class="symbol">🌍</span>General Awareness
+</div>
+<div class="category" onclick="filterCategory('All')">
+<span class="symbol">📚</span>All Exams
+</div>
+</div>
+</div>
+
+<div class="container" id="exams">
+<div class="section-title">
+<h2>Available Mock Tests</h2>
+<a href="#exams" onclick="filterCategory('All')">View All</a>
+</div>
+
+<div class="exam-grid" id="examGrid">
+
+<div class="exam-card" data-category="Mechanical Engineering">
+<span class="tag">AVAILABLE</span>
+<h3>RRB JE</h3>
+<p>Junior Engineer – Mechanical Engineering</p>
+<p>Practice a computer-based test with timer, question navigation and instant results.</p>
+<a class="start" href="rrb-je-mechanical.html">Start Mock Test →</a>
+</div>
+
+<div class="exam-card" data-category="Mechanical Engineering">
+<span class="tag soon">COMING SOON</span>
+<h3>ISRO Technical Assistant</h3>
+<p>Mechanical Engineering</p>
+<a class="start disabled" href="#">Coming Soon</a>
+</div>
+
+<div class="exam-card" data-category="Mechanical Engineering">
+<span class="tag soon">COMING SOON</span>
+<h3>DRDO CEPTAM</h3>
+<p>Mechanical Engineering</p>
+<a class="start disabled" href="#">Coming Soon</a>
+</div>
+
+<div class="exam-card" data-category="Mechanical Engineering">
+<span class="tag soon">COMING SOON</span>
+<h3>HPCL Junior Executive</h3>
+<p>Mechanical Engineering</p>
+<a class="start disabled" href="#">Coming Soon</a>
+</div>
+
+<div class="exam-card" data-category="General Aptitude">
+<span class="tag soon">COMING SOON</span>
+<h3>General Aptitude</h3>
+<p>Quantitative aptitude practice</p>
+<a class="start disabled" href="#">Coming Soon</a>
+</div>
+
+<div class="exam-card" data-category="General Awareness">
+<span class="tag soon">COMING SOON</span>
+<h3>General Awareness</h3>
+<p>General knowledge and current affairs</p>
+<a class="start disabled" href="#">Coming Soon</a>
+</div>
+
+</div>
+<div class="empty" id="empty">No matching examinations found.</div>
+
+<div class="about" id="about">
+<h2>About Free Mock Test</h2>
+<p>Free Mock Test is an online practice platform for students preparing for competitive examinations, government jobs and technical recruitment tests. Practice questions and improve your examination performance.</p>
+</div>
+</div>
+
+<footer>
+<strong>FREE MOCK TEST</strong>
+<p>Practice Today. Perform Better Tomorrow.</p>
+<p>© 2026 Free Mock Test. All Rights Reserved.</p>
+</footer>
+
+<script>
+const cards=[...document.querySelectorAll(".exam-card")];
+
+function filterCategory(category){
+ document.getElementById("searchInput").value="";
+ let visible=0;
+ cards.forEach(card=>{
+  const show=category==="All"||card.dataset.category===category;
+  card.style.display=show?"flex":"none";
+  if(show)visible++;
+ });
+ document.getElementById("empty").style.display=visible?"none":"block";
+ document.getElementById("exams").scrollIntoView({behavior:"smooth"});
+}
+
+function searchExams(){
+ const term=document.getElementById("searchInput").value.trim().toLowerCase();
+ let visible=0;
+ cards.forEach(card=>{
+  const show=card.innerText.toLowerCase().includes(term);
+  card.style.display=show?"flex":"none";
+  if(show)visible++;
+ });
+ document.getElementById("empty").style.display=visible?"none":"block";
+ document.getElementById("exams").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchExams();
+});
+</script>
+
+</body>
+</html>
