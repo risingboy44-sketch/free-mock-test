@@ -1,0 +1,34 @@
+{
+  "exam": "RRB JE Mechanical",
+  "duration": 90,
+  "totalQuestions": 100,
+  "marksPerCorrect": 1,
+  "negativeMarking": 0.33,
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "bank": "mathematics",
+      "count": 30
+    },
+    {
+      "name": "Reasoning",
+      "bank": "reasoning",
+      "count": 15
+    },
+    {
+      "name": "General Awareness",
+      "bank": "general-awareness",
+      "count": 15
+    },
+    {
+      "name": "General Science",
+      "bank": "general-science",
+      "count": 15
+    },
+    {
+      "name": "Mechanical Engineering",
+      "bank": "mechanical",
+      "count": 25
+    }
+  ]
+}
