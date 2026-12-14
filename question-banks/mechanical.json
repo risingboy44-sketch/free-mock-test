@@ -131,6 +131,135 @@
       ],
       "answer": 2,
       "explanation": "A spark plug ignites the compressed air-fuel mixture in a petrol engine."
-    }
-  ]
+    },
+    
+[
+  {
+    "id": 11,
+    "question": "A tensile force of 100 kN acts on a bar having a cross-sectional area of 500 mm². What is the tensile stress?",
+    "options": ["100 MPa", "150 MPa", "200 MPa", "250 MPa"],
+    "answer": 2,
+    "explanation": "Stress = Force / Area = 100,000 / 500 = 200 N/mm² = 200 MPa."
+  },
+  {
+    "id": 12,
+    "question": "A Carnot engine operates between 600 K and 300 K. What is its maximum thermal efficiency?",
+    "options": ["25%", "40%", "50%", "75%"],
+    "answer": 2,
+    "explanation": "Efficiency = 1 − (T₂/T₁) = 1 − (300/600) = 0.5 or 50%."
+  },
+  {
+    "id": 13,
+    "question": "A lathe is machining a workpiece of 100 mm diameter at a cutting speed of approximately 31.4 m/min. Calculate the spindle speed.",
+    "options": ["50 rpm", "100 rpm", "150 rpm", "200 rpm"],
+    "answer": 1,
+    "explanation": "N = 1000V/(πD) = (1000 × 31.4)/(π × 100) ≈ 100 rpm."
+  },
+  {
+    "id": 14,
+    "question": "A driving gear having 20 teeth rotates at 600 rpm and drives a gear having 60 teeth. What is the speed of the driven gear?",
+    "options": ["100 rpm", "200 rpm", "300 rpm", "600 rpm"],
+    "answer": 1,
+    "explanation": "N₂ = N₁ × T₁/T₂ = 600 × 20/60 = 200 rpm."
+  },
+  {
+    "id": 15,
+    "question": "A steel rod of length 2 m is heated through 50°C. If its coefficient of linear expansion is 12 × 10⁻⁶ /°C, calculate the increase in length.",
+    "options": ["0.6 mm", "1.0 mm", "1.2 mm", "2.4 mm"],
+    "answer": 2,
+    "explanation": "ΔL = αLΔT = 12 × 10⁻⁶ × 2 × 50 = 0.0012 m = 1.2 mm."
+  },
+  {
+    "id": 16,
+    "question": "A pump delivers water at 0.02 m³/s against a head of 10 m. If the pump efficiency is 80%, calculate the required input power. Take g = 9.81 m/s².",
+    "options": ["1.96 kW", "2.45 kW", "3.00 kW", "4.00 kW"],
+    "answer": 1,
+    "explanation": "Input power = ρgQH/η = (1000 × 9.81 × 0.02 × 10)/0.8 = 2452.5 W ≈ 2.45 kW."
+  },
+  {
+    "id": 17,
+    "question": "Which property of a material represents its resistance to indentation?",
+    "options": ["Toughness", "Hardness", "Ductility", "Malleability"],
+    "answer": 1,
+    "explanation": "Hardness is the resistance of a material to indentation, scratching and wear."
+  },
+  {
+    "id": 18,
+    "question": "For steady flow through a horizontal pipe, which equation expresses Bernoulli's principle for an ideal fluid?",
+    "options": [
+      "P/ρg + V²/2g + z = constant",
+      "P + ρV = constant",
+      "PV = constant",
+      "P/ρ + V = constant"
+    ],
+    "answer": 0,
+    "explanation": "Bernoulli's equation states that pressure head, velocity head and elevation head have a constant sum along a streamline for ideal steady flow."
+  },
+  {
+    "id": 19,
+    "question": "For laminar flow through a circular pipe, the Reynolds number is generally:",
+    "options": ["Less than 2000", "Between 2000 and 4000", "Greater than 4000", "Always equal to 4000"],
+    "answer": 0,
+    "explanation": "For pipe flow, Reynolds number below approximately 2000 indicates laminar flow."
+  },
+  {
+    "id": 20,
+    "question": "In a four-stroke petrol engine, the ignition of the compressed air-fuel mixture is initiated by:",
+    "options": ["Fuel injector", "Spark plug", "Carburettor", "Exhaust valve"],
+    "answer": 1,
+    "explanation": "A spark plug produces an electric spark to ignite the compressed air-fuel mixture in a spark-ignition engine."
+  },
+  {
+    "id": 21,
+    "question": "Which type of welding uses a flux-coated consumable electrode?",
+    "options": ["Gas welding", "Submerged arc welding", "Shielded metal arc welding", "Resistance welding"],
+    "answer": 2,
+    "explanation": "Shielded metal arc welding (SMAW) uses a flux-coated consumable electrode."
+  },
+  {
+    "id": 22,
+    "question": "The main function of a flywheel in an engine is to:",
+    "options": [
+      "Increase the maximum speed",
+      "Reduce fluctuations in speed",
+      "Control fuel supply",
+      "Increase cylinder pressure"
+    ],
+    "answer": 1,
+    "explanation": "A flywheel stores rotational energy and reduces fluctuations in engine speed during a cycle."
+  },
+  {
+    "id": 23,
+    "question": "The coefficient of performance (COP) of a refrigerator is defined as:",
+    "options": [
+      "Work input / Refrigerating effect",
+      "Refrigerating effect / Work input",
+      "Heat rejected / Work input",
+      "Work input / Heat rejected"
+    ],
+    "answer": 1,
+    "explanation": "COP of a refrigerator = Refrigerating effect (heat removed from the cold space) / Work input."
+  },
+  {
+    "id": 24,
+    "question": "In a tensile test, Young's modulus is the ratio of:",
+    "options": [
+      "Shear stress to shear strain",
+      "Longitudinal stress to longitudinal strain within the elastic limit",
+      "Bulk stress to volume strain",
+      "Breaking stress to percentage elongation"
+    ],
+    "answer": 1,
+    "explanation": "Young's modulus E = longitudinal stress / longitudinal strain within the proportional or elastic range."
+  },
+  {
+    "id": 25,
+    "question": "Which angle of a single-point cutting tool helps the chip flow away from the cutting edge?",
+    "options": ["Clearance angle", "Rake angle", "Approach angle", "Relief angle"],
+    "answer": 1,
+    "explanation": "The rake angle influences chip flow, cutting forces and cutting action."
+  }
+]
+
+  
 }
