@@ -1,18 +1,91 @@
+
 {
   "subject": "Reasoning",
   "questions": [
     {
       "id": 1,
-      "section": "Logical Reasoning",
-      "question": "If 2 + 3 = 5, what is 5 + 4?",
-      "options": [
-        "8",
-        "9",
-        "10",
-        "11"
-      ],
+      "section": "Number Series",
+      "question": "Find the next number: 4, 9, 16, 25, 36, ?",
+      "options": ["42", "45", "49", "64"],
+      "answer": 2,
+      "explanation": "These are consecutive squares: 2², 3², 4², 5², 6². The next is 7² = 49."
+    },
+    {
+      "id": 2,
+      "section": "Analogy",
+      "question": "Engine is related to Car in the same way as Heart is related to:",
+      "options": ["Brain", "Human Body", "Blood", "Lungs"],
       "answer": 1,
-      "explanation": "5+4=9"
+      "explanation": "An engine is an important working component of a car, just as the heart is an important working organ of the human body."
+    },
+    {
+      "id": 3,
+      "section": "Coding-Decoding",
+      "question": "If CAT is coded as DBU, how is DOG coded?",
+      "options": ["EPH", "EOG", "FPH", "DPH"],
+      "answer": 0,
+      "explanation": "Each letter moves one position forward: D→E, O→P, G→H."
+    },
+    {
+      "id": 4,
+      "section": "Direction Sense",
+      "question": "A person walks 5 km north and then 5 km east. In which direction is the person from the starting point?",
+      "options": ["North-West", "South-East", "North-East", "South-West"],
+      "answer": 2,
+      "explanation": "The person is north and east of the starting point, so the direction is north-east."
+    },
+    {
+      "id": 5,
+      "section": "Blood Relations",
+      "question": "A is the brother of B. B is the mother of C. How is A related to C?",
+      "options": ["Father", "Maternal Uncle", "Brother", "Grandfather"],
+      "answer": 1,
+      "explanation": "A is the brother of C's mother, so A is C's maternal uncle."
+    },
+    {
+      "id": 6,
+      "section": "Classification",
+      "question": "Choose the odd one out.",
+      "options": ["Copper", "Iron", "Aluminium", "Wood"],
+      "answer": 3,
+      "explanation": "Copper, iron and aluminium are metals. Wood is not a metal."
+    },
+    {
+      "id": 7,
+      "section": "Ranking",
+      "question": "Rahul ranks 12th from the top and 18th from the bottom. How many students are there?",
+      "options": ["28", "29", "30", "31"],
+      "answer": 1,
+      "explanation": "Total students = 12 + 18 − 1 = 29."
+    },
+    {
+      "id": 8,
+      "section": "Alphabet Series",
+      "question": "Find the next letter: C, F, I, L, O, ?",
+      "options": ["Q", "R", "S", "T"],
+      "answer": 1,
+      "explanation": "Each letter advances by three positions. O + 3 = R."
+    },
+    {
+      "id": 9,
+      "section": "Syllogism",
+      "question": "Statements: All engineers are educated. All educated persons are knowledgeable. Conclusion: All engineers are knowledgeable.",
+      "options": [
+        "Conclusion follows",
+        "Conclusion does not follow",
+        "Only some engineers are knowledgeable",
+        "None of these"
+      ],
+      "answer": 0,
+      "explanation": "All engineers belong to the educated group, and all educated persons are knowledgeable. Therefore, all engineers are knowledgeable."
+    },
+    {
+      "id": 10,
+      "section": "Clock",
+      "question": "What is the angle between the hour hand and minute hand at 6:00?",
+      "options": ["90°", "120°", "150°", "180°"],
+      "answer": 3,
+      "explanation": "At 6:00, the hands are opposite each other, forming an angle of 180°."
     }
   ]
 }
