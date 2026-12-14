@@ -1,0 +1,29 @@
+{
+  "exam": "DRDO CEPTAM-11 Tier-I",
+  "duration": 120,
+  "totalQuestions": 150,
+  "marksPerCorrect": 1,
+  "negativeMarking": 0.25,
+  "subjects": [
+    {
+      "name": "General Science",
+      "bank": "general-science",
+      "count": 40
+    },
+    {
+      "name": "General English",
+      "bank": "english",
+      "count": 30
+    },
+    {
+      "name": "Quantitative Aptitude / General Mathematics",
+      "bank": "mathematics",
+      "count": 40
+    },
+    {
+      "name": "General Intelligence and Reasoning",
+      "bank": "reasoning",
+      "count": 40
+    }
+  ]
+}
