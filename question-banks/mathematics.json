@@ -83,7 +83,7 @@
       "explanation": "Using sin²θ + cos²θ = 1, cos θ = √(1 − 9/25) = √(16/25) = 4/5."
     },
     
-[
+
   {
     "id": 11,
     "question": "If 40% of a number is 120, what is the number?",
@@ -225,6 +225,6 @@
     "explanation": "tan 45° = 1. Therefore θ = 45°."
   }
 ]
-  ]
+  
   
 }
