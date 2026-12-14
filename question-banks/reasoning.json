@@ -86,6 +86,45 @@
       "options": ["90°", "120°", "150°", "180°"],
       "answer": 3,
       "explanation": "At 6:00, the hands are opposite each other, forming an angle of 180°."
-    }
+    },
+    
+[
+  {
+    "id": 11,
+    "question": "Find the missing number: 3, 8, 15, 24, 35, ?",
+    "options": ["46", "48", "50", "52"],
+    "answer": 1,
+    "explanation": "The differences are 5, 7, 9, 11. The next difference is 13. Therefore, 35 + 13 = 48."
+  },
+  {
+    "id": 12,
+    "question": "Book is related to Reading in the same way as Fork is related to:",
+    "options": ["Writing", "Eating", "Cooking", "Cutting"],
+    "answer": 1,
+    "explanation": "A book is used for reading, while a fork is used for eating."
+  },
+  {
+    "id": 13,
+    "question": "If MACHINE is coded as NBDIJOF, how is ENGINE coded using the same pattern?",
+    "options": ["FOHJOE", "FOHJOF", "FOHIOF", "FPGJOF"],
+    "answer": 1,
+    "explanation": "Each letter is shifted forward by one position. ENGINE becomes FOHJO F? E→F, N→O, G→H, I→J, N→O, E→F. Correct code: FOHJOF."
+  },
+  {
+    "id": 14,
+    "question": "A person walks 5 km north, then 3 km east, and then 5 km south. How far and in which direction is the person from the starting point?",
+    "options": ["3 km East", "3 km West", "5 km North", "8 km East"],
+    "answer": 0,
+    "explanation": "The north and south movements cancel each other. The person is 3 km east of the starting point."
+  },
+  {
+    "id": 15,
+    "question": "Choose the odd one out.",
+    "options": ["Square", "Triangle", "Rectangle", "Cube"],
+    "answer": 3,
+    "explanation": "Square, triangle and rectangle are two-dimensional shapes. A cube is a three-dimensional solid."
+  }
+]
+    
   ]
 }
