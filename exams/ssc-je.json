@@ -1,24 +1,24 @@
 {
-  "exam": "SSC JE Mechanical",
+  "exam": "SSC JE Mechanical Paper-I",
   "duration": 120,
-  "totalQuestions": 100,
+  "totalQuestions": 200,
   "marksPerCorrect": 1,
   "negativeMarking": 0.25,
   "subjects": [
     {
       "name": "General Intelligence and Reasoning",
       "bank": "reasoning",
-      "count": 25
+      "count": 50
     },
     {
       "name": "General Awareness",
       "bank": "general-awareness",
-      "count": 25
+      "count": 50
     },
     {
       "name": "Mechanical Engineering",
       "bank": "mechanical",
-      "count": 50
+      "count": 100
     }
   ]
 }
