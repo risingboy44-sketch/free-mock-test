@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Manager | Free Mock Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,sans-serif}
+header{background:#153967;color:white;padding:20px}
+header h2{margin:0}
+header p{font-size:13px;color:#d5e4f8}
+main{max-width:850px;margin:20px auto;padding:12px}
+.panel{background:white;padding:18px;border-radius:10px;margin-bottom:16px;box-shadow:0 2px 9px #0000000d}
+h3{margin-top:0}
+label{display:block;font-weight:bold;font-size:13px;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:6px;font-size:14px;background:white}
+textarea{resize:vertical;min-height:75px}
+button{padding:12px 15px;border:0;border-radius:6px;background:#246bc0;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#68778b}
+button.danger{background:#bd3543}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid #e0e6ef;padding:12px;border-radius:7px;margin-top:10px}
+.item p{margin:6px 0;font-size:14px}
+.small{font-size:12px;color:#6b7789}
+#status{margin-top:12px;color:#16834c;font-weight:bold}
+@media(max-width:550px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h2>FREE MOCK TEST</h2>
+<p>Question Management Panel | RRB JE Mechanical</p>
+</header>
+
+<main>
+<div class="panel">
+<h3>Add New Question</h3>
+
+<label>Question Section</label>
+<select id="section">
+<option>Mechanical Engineering</option>
+<option>General Awareness</option>
+<option>General Science</option>
+<option>General Intelligence and Reasoning</option>
+<option>Mathematics</option>
+</select>
+
+<label>Question</label>
+<textarea id="question" placeholder="Enter your question"></textarea>
+
+<label>Option A</label>
+<input id="a" placeholder="Enter option A">
+
+<label>Option B</label>
+<input id="b" placeholder="Enter option B">
+
+<label>Option C</label>
+<input id="c" placeholder="Enter option C">
+
+<label>Option D</label>
+<input id="d" placeholder="Enter option D">
+
+<label>Correct Answer</label>
+<select id="answer">
+<option value="">Select correct option</option>
+<option value="0">A</option>
+<option value="1">B</option>
+<option value="2">C</option>
+<option value="3">D</option>
+</select>
+
+<label>Explanation</label>
+<textarea id="explanation" placeholder="Explain the correct answer"></textarea>
+
+<div class="actions">
+<button onclick="addQuestion()">+ Add Question</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
+</div>
+<div id="status"></div>
+</div>
+
+<div class="panel">
+<h3>Question Bank</h3>
+<p class="small">Questions currently prepared in this panel.</p>
+<strong id="count">0 Questions</strong>
+<div id="list"></div>
+</div>
+
+<div class="panel">
+<h3>Bulk Import Questions</h3>
+<p class="small">Import a JSON file containing an array of questions.</p>
+<input type="file" id="bulkFile" accept=".json,application/json">
+<div class="actions">
+<button onclick="importQuestions()">Import JSON</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>Export Question Bank</h3>
+<label>Exam Name</label>
+<input id="examName" value="RRB JE MOCK TEST">
+
+<label>Subject</label>
+<input id="subjectName" value="Mechanical Engineering">
+
+<div class="actions">
+<button onclick="downloadJSON()">Download JSON</button>
+<button class="secondary" onclick="copyJSON()">Copy JSON</button>
+<button class="danger" onclick="clearAll()">Clear All Questions</button>
+</div>
+</div>
+</main>
+
+<script>
+let questions=[];
+
+function addQuestion(){
+ const question=document.getElementById("question").value.trim();
+ const options=["a","b","c","d"].map(x=>document.getElementById(x).value.trim());
+ const answer=document.getElementById("answer").value;
+ const explanation=document.getElementById("explanation").value.trim();
+ const section=document.getElementById("section").value;
+
+ if(!question||options.some(x=>!x)||answer===""){
+  alert("Please enter the question, all four options and correct answer.");
+  return;
+ }
+
+ questions.push({
+  id:questions.length+1,
+  section,
+  question,
+  options,
+  answer:Number(answer),
+  explanation
+ });
+
+ clearForm();
+ render();
+ document.getElementById("status").textContent="Question added successfully!";
+}
+
+function clearForm(){
+ ["question","a","b","c","d","explanation"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("answer").value="";
+}
+
+function render(){
+ document.getElementById("count").textContent=questions.length+" Questions";
+ const list=document.getElementById("list");
+ list.innerHTML="";
+ questions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("strong");
+  title.textContent="Q"+(i+1)+". "+q.question;
+  div.appendChild(title);
+  const detail=document.createElement("p");
+  detail.textContent="Section: "+q.section;
+  div.appendChild(detail);
+  const correct=document.createElement("p");
+  correct.textContent="Correct answer: "+String.fromCharCode(65+q.answer);
+  div.appendChild(correct);
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Delete";
+  remove.onclick=()=>{questions.splice(i,1);questions.forEach((x,j)=>x.id=j+1);render();};
+  div.appendChild(remove);
+  list.appendChild(div);
+ });
+}
+
+async function importQuestions(){
+ const file=document.getElementById("bulkFile").files[0];
+ if(!file){alert("Choose a JSON file first.");return;}
+ try{
+  const data=JSON.parse(await file.text());
+  if(!Array.isArray(data.questions)||!data.questions.length)throw Error("Expected a questions array.");
+  data.questions.forEach(q=>{
+   if(!q.question||!Array.isArray(q.options)||q.options.length!==4||![0,1,2,3].includes(q.answer))throw Error("Each question needs text, four options and an answer index from 0 to 3.");
+  });
+  questions.push(...data.questions.map((q,i)=>({...q,id:questions.length+i+1})));
+  render();
+  alert("Questions imported successfully!");
+ }catch(e){alert("Import failed: "+e.message);}
+}
+
+function getJSON(){
+ return {
+  exam:document.getElementById("examName").value,
+  subject:document.getElementById("subjectName").value,
+  questions
+ };
+}
+
+function downloadJSON(){
+ if(!questions.length){alert("Add questions first.");return;}
+ const blob=new Blob([JSON.stringify(getJSON(),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="rrb-je-mechanical.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+async function copyJSON(){
+ if(!questions.length){alert("Add questions first.");return;}
+ try{
+  await navigator.clipboard.writeText(JSON.stringify(getJSON(),null,2));
+  alert("JSON copied!");
+ }catch(e){alert("Clipboard unavailable. Please download the JSON file.");}
+}
+
+function clearAll(){
+ if(!confirm("Delete all questions prepared in this panel?"))return;
+ questions=[];
+ render();
+ document.getElementById("status").textContent="Question bank cleared.";
+}
+</script>
+</body>
+</html>
