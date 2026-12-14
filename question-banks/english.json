@@ -1,4 +1,136 @@
+
 {
   "subject": "English",
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "section": "Synonyms",
+      "question": "Choose the synonym of 'Abundant'.",
+      "options": [
+        "Scarce",
+        "Plentiful",
+        "Limited",
+        "Insufficient"
+      ],
+      "answer": 1,
+      "explanation": "Abundant means available in large quantities. Plentiful has the same meaning."
+    },
+    {
+      "id": 2,
+      "section": "Antonyms",
+      "question": "Choose the antonym of 'Expand'.",
+      "options": [
+        "Increase",
+        "Extend",
+        "Contract",
+        "Enlarge"
+      ],
+      "answer": 2,
+      "explanation": "Expand means to increase in size. Contract means to become smaller."
+    },
+    {
+      "id": 3,
+      "section": "One Word Substitution",
+      "question": "A person who speaks many languages is called:",
+      "options": [
+        "Linguist",
+        "Polyglot",
+        "Orator",
+        "Translator"
+      ],
+      "answer": 1,
+      "explanation": "A polyglot is a person who knows and uses several languages."
+    },
+    {
+      "id": 4,
+      "section": "Prepositions",
+      "question": "He has been working here _____ 2020.",
+      "options": [
+        "For",
+        "Since",
+        "From",
+        "By"
+      ],
+      "answer": 1,
+      "explanation": "Since is used with a specific starting point in time, such as 2020."
+    },
+    {
+      "id": 5,
+      "section": "Articles",
+      "question": "She is _____ honest woman.",
+      "options": [
+        "A",
+        "An",
+        "The",
+        "No article"
+      ],
+      "answer": 1,
+      "explanation": "Honest begins with a vowel sound because the 'h' is silent. Therefore, 'an' is used."
+    },
+    {
+      "id": 6,
+      "section": "Tenses",
+      "question": "By the time we reached the station, the train _____.",
+      "options": [
+        "Leaves",
+        "Has left",
+        "Had left",
+        "Will leave"
+      ],
+      "answer": 2,
+      "explanation": "Past perfect tense is used for an action completed before another past action."
+    },
+    {
+      "id": 7,
+      "section": "Subject-Verb Agreement",
+      "question": "Neither the teacher nor the students _____ present.",
+      "options": [
+        "Was",
+        "Is",
+        "Were",
+        "Has"
+      ],
+      "answer": 2,
+      "explanation": "With neither...nor, the verb generally agrees with the nearer subject. Students is plural, so 'were' is correct."
+    },
+    {
+      "id": 8,
+      "section": "Active and Passive Voice",
+      "question": "Choose the correct passive form: 'The mechanic repaired the machine.'",
+      "options": [
+        "The machine is repaired by the mechanic.",
+        "The machine was repaired by the mechanic.",
+        "The machine has repaired by the mechanic.",
+        "The machine had repair by the mechanic."
+      ],
+      "answer": 1,
+      "explanation": "The sentence is in simple past tense. Its passive form is 'The machine was repaired by the mechanic.'"
+    },
+    {
+      "id": 9,
+      "section": "Direct and Indirect Speech",
+      "question": "Choose the correct indirect speech: He said, 'I am tired.'",
+      "options": [
+        "He said that I am tired.",
+        "He said that he was tired.",
+        "He says that he was tired.",
+        "He said that he is tiring."
+      ],
+      "answer": 1,
+      "explanation": "In reported speech with a past reporting verb, 'am' normally changes to 'was', and 'I' changes to 'he'."
+    },
+    {
+      "id": 10,
+      "section": "Error Detection",
+      "question": "Identify the incorrect part: 'She do not like coffee.'",
+      "options": [
+        "She",
+        "do not",
+        "like",
+        "coffee"
+      ],
+      "answer": 1,
+      "explanation": "The correct sentence is 'She does not like coffee.' The singular subject 'She' requires 'does'."
+    }
+  ]
 }
