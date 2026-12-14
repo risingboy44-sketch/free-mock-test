@@ -4,68 +4,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Question Manager | Free Mock Test</title>
+<title>Question Manager V2 | Free Mock Test</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5fa;color:#17243a;font-family:Arial,sans-serif}
-header{background:#153967;color:white;padding:20px}
+header{background:#153967;color:white;padding:18px}
 header h2{margin:0}
 header p{font-size:13px;color:#d5e4f8}
-main{max-width:850px;margin:20px auto;padding:12px}
-.panel{background:white;padding:18px;border-radius:10px;margin-bottom:16px;box-shadow:0 2px 9px #0000000d}
+main{max-width:900px;margin:15px auto;padding:12px}
+.panel{background:white;padding:16px;border-radius:9px;margin-bottom:14px;box-shadow:0 2px 8px #0000000d}
 h3{margin-top:0}
-label{display:block;font-weight:bold;font-size:13px;margin:13px 0 6px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}
 input,textarea,select{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:6px;font-size:14px;background:white}
 textarea{resize:vertical;min-height:75px}
-button{padding:12px 15px;border:0;border-radius:6px;background:#246bc0;color:white;font-weight:bold;cursor:pointer}
+button{padding:11px 13px;border:0;border-radius:6px;background:#246bc0;color:white;font-weight:bold;cursor:pointer}
 button.secondary{background:#68778b}
 button.danger{background:#bd3543}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.edit{background:#16834c}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 .item{border:1px solid #e0e6ef;padding:12px;border-radius:7px;margin-top:10px}
-.item p{margin:6px 0;font-size:14px}
-.small{font-size:12px;color:#6b7789}
-#status{margin-top:12px;color:#16834c;font-weight:bold}
-@media(max-width:550px){.options{grid-template-columns:1fr}}
+.item p{font-size:13px;line-height:1.5}
+.small{font-size:12px;color:#68778b}
+#status{margin-top:12px;color:#16834c;font-weight:bold;line-height:1.5}
+.count{font-weight:bold}
+.optiongrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:550px){.optiongrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
 <header>
 <h2>FREE MOCK TEST</h2>
-<p>Question Management Panel | RRB JE Mechanical</p>
+<p>Central Question Bank Manager V2</p>
 </header>
 
 <main>
-<div class="panel">
-<h3>Add New Question</h3>
 
-<label>Question Section</label>
-<select id="section">
-<option>Mechanical Engineering</option>
-<option>General Awareness</option>
-<option>General Science</option>
-<option>General Intelligence and Reasoning</option>
-<option>Mathematics</option>
+<div class="panel">
+<h3>1. Select Subject Bank</h3>
+<label>Subject</label>
+<select id="bank">
+<option value="reasoning">Reasoning</option>
+<option value="mathematics">Mathematics</option>
+<option value="general-awareness">General Awareness</option>
+<option value="general-science">General Science</option>
+<option value="english">English</option>
+<option value="mechanical">Mechanical Engineering</option>
 </select>
+<div class="actions">
+<button onclick="loadBank()">Load Question Bank</button>
+<button class="secondary" onclick="downloadJSON()">Download JSON</button>
+</div>
+<p id="bankStatus" class="small">Select a subject and load its bank.</p>
+<p class="count" id="count">0 Questions</p>
+</div>
+
+<div class="panel" id="formPanel">
+<h3 id="formTitle">2. Add New Question</h3>
+
+<label>Question Section / Topic</label>
+<input id="section" placeholder="Example: Thermodynamics">
 
 <label>Question</label>
-<textarea id="question" placeholder="Enter your question"></textarea>
+<textarea id="question" placeholder="Enter question"></textarea>
 
-<label>Option A</label>
-<input id="a" placeholder="Enter option A">
-
-<label>Option B</label>
-<input id="b" placeholder="Enter option B">
-
-<label>Option C</label>
-<input id="c" placeholder="Enter option C">
-
-<label>Option D</label>
-<input id="d" placeholder="Enter option D">
+<div class="optiongrid">
+<div><label>Option A</label><input id="a"></div>
+<div><label>Option B</label><input id="b"></div>
+<div><label>Option C</label><input id="c"></div>
+<div><label>Option D</label><input id="d"></div>
+</div>
 
 <label>Correct Answer</label>
 <select id="answer">
-<option value="">Select correct option</option>
+<option value="">Select answer</option>
 <option value="0">A</option>
 <option value="1">B</option>
 <option value="2">C</option>
@@ -76,22 +88,16 @@ button.danger{background:#bd3543}
 <textarea id="explanation" placeholder="Explain the correct answer"></textarea>
 
 <div class="actions">
-<button onclick="addQuestion()">+ Add Question</button>
+<button onclick="saveQuestion()">Save Question</button>
 <button class="secondary" onclick="clearForm()">Clear Form</button>
+<button class="secondary" id="cancelEdit" style="display:none" onclick="cancelEdit()">Cancel Edit</button>
 </div>
-<div id="status"></div>
-</div>
-
-<div class="panel">
-<h3>Question Bank</h3>
-<p class="small">Questions currently prepared in this panel.</p>
-<strong id="count">0 Questions</strong>
-<div id="list"></div>
+<p id="status"></p>
 </div>
 
 <div class="panel">
-<h3>Bulk Import Questions</h3>
-<p class="small">Import a JSON file containing an array of questions.</p>
+<h3>3. Bulk Import Questions</h3>
+<p class="small">Import a JSON file containing a questions array or a direct array of questions.</p>
 <input type="file" id="bulkFile" accept=".json,application/json">
 <div class="actions">
 <button onclick="importQuestions()">Import JSON</button>
@@ -99,128 +105,258 @@ button.danger{background:#bd3543}
 </div>
 
 <div class="panel">
-<h3>Export Question Bank</h3>
-<label>Exam Name</label>
-<input id="examName" value="RRB JE MOCK TEST">
+<h3>4. Search Questions</h3>
+<input id="search" placeholder="Search question text..." oninput="render()">
+<div id="list"></div>
+</div>
 
-<label>Subject</label>
-<input id="subjectName" value="Mechanical Engineering">
-
+<div class="panel">
+<h3>5. Export and Save</h3>
+<p class="small">Download the selected subject bank, then upload the downloaded file to the matching GitHub question-banks folder.</p>
 <div class="actions">
-<button onclick="downloadJSON()">Download JSON</button>
+<button onclick="downloadJSON()">Download Subject JSON</button>
 <button class="secondary" onclick="copyJSON()">Copy JSON</button>
-<button class="danger" onclick="clearAll()">Clear All Questions</button>
+<button class="danger" onclick="clearAll()">Clear Loaded Bank</button>
 </div>
 </div>
+
 </main>
 
 <script>
+const RAW="https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/question-banks/";
+
+const BANKS={
+reasoning:"Reasoning",
+mathematics:"Mathematics",
+"general-awareness":"General Awareness",
+"general-science":"General Science",
+english:"English",
+mechanical:"Mechanical Engineering"
+};
+
 let questions=[];
+let editingId=null;
+let loadedBank=null;
 
-function addQuestion(){
- const question=document.getElementById("question").value.trim();
- const options=["a","b","c","d"].map(x=>document.getElementById(x).value.trim());
- const answer=document.getElementById("answer").value;
- const explanation=document.getElementById("explanation").value.trim();
- const section=document.getElementById("section").value;
+const $=id=>document.getElementById(id);
 
- if(!question||options.some(x=>!x)||answer===""){
-  alert("Please enter the question, all four options and correct answer.");
+function validateQuestion(q){
+ return q && typeof q.question==="string" && q.question.trim() &&
+ Array.isArray(q.options) && q.options.length===4 &&
+ q.options.every(x=>typeof x==="string" && x.trim()) &&
+ Number.isInteger(Number(q.answer)) &&
+ Number(q.answer)>=0 && Number(q.answer)<=3;
+}
+
+async function loadBank(){
+ const bank=$("bank").value;
+ $("bankStatus").textContent="Loading "+BANKS[bank]+"...";
+ try{
+  const response=await fetch(RAW+bank+".json?updated="+Date.now());
+  if(!response.ok)throw Error("Could not load bank. Check that the file exists in GitHub.");
+  const data=await response.json();
+  if(!Array.isArray(data.questions))throw Error("Invalid bank format.");
+  if(data.questions.some(q=>!validateQuestion(q)))throw Error("One or more questions have invalid data.");
+  questions=data.questions.map((q,i)=>({...q,id:q.id??i+1,answer:Number(q.answer)}));
+  loadedBank=bank;
+  editingId=null;
+  clearForm();
+  render();
+  $("bankStatus").textContent="Loaded: "+BANKS[bank];
+  $("status").textContent="";
+ }catch(error){
+  $("bankStatus").textContent="Error: "+error.message;
+ }
+}
+
+function saveQuestion(){
+ if(!loadedBank){
+  alert("Load a subject bank first.");
   return;
  }
 
- questions.push({
-  id:questions.length+1,
-  section,
-  question,
-  options,
-  answer:Number(answer),
-  explanation
- });
+ const q={
+  id:editingId??(Math.max(0,...questions.map(x=>Number(x.id)||0))+1),
+  section:$("section").value.trim()||BANKS[loadedBank],
+  question:$("question").value.trim(),
+  options:["a","b","c","d"].map(x=>$(x).value.trim()),
+  answer:Number($("answer").value),
+  explanation:$("explanation").value.trim()
+ };
 
+ if(!validateQuestion(q)||$("answer").value===""){
+  alert("Enter the question, all four options and correct answer.");
+  return;
+ }
+
+ if(editingId!==null){
+  const index=questions.findIndex(x=>x.id===editingId);
+  if(index!==-1)questions[index]=q;
+  $("status").textContent="Question updated in memory. Download JSON to save it.";
+ }else{
+  questions.push(q);
+  $("status").textContent="Question added in memory. Download JSON to save it.";
+ }
+
+ editingId=null;
  clearForm();
  render();
- document.getElementById("status").textContent="Question added successfully!";
+}
+
+function editQuestion(id){
+ const q=questions.find(x=>x.id===id);
+ if(!q)return;
+ editingId=id;
+ $("section").value=q.section||"";
+ $("question").value=q.question;
+ ["a","b","c","d"].forEach((x,i)=>$(x).value=q.options[i]);
+ $("answer").value=String(q.answer);
+ $("explanation").value=q.explanation||"";
+ $("formTitle").textContent="Edit Question";
+ $("cancelEdit").style.display="inline-block";
+ $("formPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteQuestion(id){
+ if(!confirm("Delete this question from the loaded bank?"))return;
+ questions=questions.filter(q=>q.id!==id);
+ render();
+ $("status").textContent="Deleted in memory. Download JSON to save the change.";
+}
+
+function cancelEdit(){
+ editingId=null;
+ clearForm();
 }
 
 function clearForm(){
- ["question","a","b","c","d","explanation"].forEach(id=>document.getElementById(id).value="");
- document.getElementById("answer").value="";
+ ["section","question","a","b","c","d","explanation"].forEach(id=>$(id).value="");
+ $("answer").value="";
+ $("formTitle").textContent="2. Add New Question";
+ $("cancelEdit").style.display="none";
 }
 
 function render(){
- document.getElementById("count").textContent=questions.length+" Questions";
- const list=document.getElementById("list");
+ $("count").textContent=questions.length+" Questions";
+ const list=$("list");
  list.innerHTML="";
- questions.forEach((q,i)=>{
+ const term=$("search").value.trim().toLowerCase();
+
+ questions.forEach(q=>{
+  if(term&&!q.question.toLowerCase().includes(term))return;
   const div=document.createElement("div");
   div.className="item";
   const title=document.createElement("strong");
-  title.textContent="Q"+(i+1)+". "+q.question;
+  title.textContent="Q"+q.id+". "+q.question;
   div.appendChild(title);
-  const detail=document.createElement("p");
-  detail.textContent="Section: "+q.section;
-  div.appendChild(detail);
-  const correct=document.createElement("p");
-  correct.textContent="Correct answer: "+String.fromCharCode(65+q.answer);
-  div.appendChild(correct);
-  const remove=document.createElement("button");
-  remove.className="danger";
-  remove.textContent="Delete";
-  remove.onclick=()=>{questions.splice(i,1);questions.forEach((x,j)=>x.id=j+1);render();};
-  div.appendChild(remove);
+
+  const section=document.createElement("p");
+  section.textContent="Topic: "+(q.section||"General");
+  div.appendChild(section);
+
+  q.options.forEach((o,i)=>{
+   const p=document.createElement("p");
+   p.textContent=String.fromCharCode(65+i)+". "+o;
+   div.appendChild(p);
+  });
+
+  const answer=document.createElement("p");
+  answer.textContent="Correct Answer: "+String.fromCharCode(65+q.answer);
+  div.appendChild(answer);
+
+  const explanation=document.createElement("p");
+  explanation.textContent="Explanation: "+(q.explanation||"Not provided");
+  div.appendChild(explanation);
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const edit=document.createElement("button");
+  edit.className="edit";
+  edit.textContent="Edit";
+  edit.onclick=()=>editQuestion(q.id);
+  const del=document.createElement("button");
+  del.className="danger";
+  del.textContent="Delete";
+  del.onclick=()=>deleteQuestion(q.id);
+  actions.append(edit,del);
+  div.appendChild(actions);
   list.appendChild(div);
  });
 }
 
 async function importQuestions(){
- const file=document.getElementById("bulkFile").files[0];
- if(!file){alert("Choose a JSON file first.");return;}
+ if(!loadedBank){
+  alert("Load a subject bank first.");
+  return;
+ }
+ const file=$("bulkFile").files[0];
+ if(!file){alert("Choose a JSON file.");return;}
+
  try{
   const data=JSON.parse(await file.text());
-  if(!Array.isArray(data.questions)||!data.questions.length)throw Error("Expected a questions array.");
-  data.questions.forEach(q=>{
-   if(!q.question||!Array.isArray(q.options)||q.options.length!==4||![0,1,2,3].includes(q.answer))throw Error("Each question needs text, four options and an answer index from 0 to 3.");
+  const incoming=Array.isArray(data)?data:data.questions;
+  if(!Array.isArray(incoming)||!incoming.length)throw Error("No questions array found.");
+  if(incoming.some(q=>!validateQuestion(q)))throw Error("Invalid question. Check four options and answer index 0 to 3.");
+
+  let next=Math.max(0,...questions.map(q=>Number(q.id)||0))+1;
+  incoming.forEach(q=>{
+   questions.push({...q,id:next++,answer:Number(q.answer)});
   });
-  questions.push(...data.questions.map((q,i)=>({...q,id:questions.length+i+1})));
+  $("bulkFile").value="";
   render();
-  alert("Questions imported successfully!");
- }catch(e){alert("Import failed: "+e.message);}
+  $("status").textContent=incoming.length+" questions imported in memory. Download JSON to save.";
+ }catch(error){
+  alert("Import failed: "+error.message);
+ }
 }
 
 function getJSON(){
  return {
-  exam:document.getElementById("examName").value,
-  subject:document.getElementById("subjectName").value,
-  questions
+  subject:BANKS[loadedBank],
+  questions:questions
  };
 }
 
 function downloadJSON(){
- if(!questions.length){alert("Add questions first.");return;}
+ if(!loadedBank){alert("Load a subject bank first.");return;}
  const blob=new Blob([JSON.stringify(getJSON(),null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;
- a.download="rrb-je-mechanical.json";
+ a.download=loadedBank+".json";
  a.click();
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 async function copyJSON(){
- if(!questions.length){alert("Add questions first.");return;}
+ if(!loadedBank){alert("Load a subject bank first.");return;}
  try{
   await navigator.clipboard.writeText(JSON.stringify(getJSON(),null,2));
-  alert("JSON copied!");
- }catch(e){alert("Clipboard unavailable. Please download the JSON file.");}
+  alert("JSON copied successfully.");
+ }catch(e){alert("Copy unavailable. Please download the JSON instead.");}
 }
 
 function clearAll(){
- if(!confirm("Delete all questions prepared in this panel?"))return;
+ if(!loadedBank){alert("Load a bank first.");return;}
+ if(!confirm("Delete every question from the loaded bank? Downloading the empty bank will overwrite its questions."))return;
  questions=[];
+ editingId=null;
+ clearForm();
  render();
- document.getElementById("status").textContent="Question bank cleared.";
+ $("status").textContent="Bank cleared in memory. Download only if you really intend to replace the GitHub bank with an empty one.";
 }
+
+$("bank").addEventListener("change",()=>{
+ questions=[];
+ loadedBank=null;
+ editingId=null;
+ clearForm();
+ render();
+ $("bankStatus").textContent="Select Load Question Bank to load this subject.";
+ $("status").textContent="";
+});
+
+render();
 </script>
 </body>
 </html>
