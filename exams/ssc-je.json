@@ -1,0 +1,24 @@
+{
+  "exam": "SSC JE Mechanical",
+  "duration": 120,
+  "totalQuestions": 100,
+  "marksPerCorrect": 1,
+  "negativeMarking": 0.25,
+  "subjects": [
+    {
+      "name": "General Intelligence and Reasoning",
+      "bank": "reasoning",
+      "count": 25
+    },
+    {
+      "name": "General Awareness",
+      "bank": "general-awareness",
+      "count": 25
+    },
+    {
+      "name": "Mechanical Engineering",
+      "bank": "mechanical",
+      "count": 50
+    }
+  ]
+}
