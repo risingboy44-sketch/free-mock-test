@@ -1,4 +1,86 @@
+
 {
   "subject": "Mathematics",
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "section": "Percentage",
+      "question": "A number is increased by 20% and then decreased by 20%. What is the net percentage change?",
+      "options": ["No change", "4% decrease", "4% increase", "2% decrease"],
+      "answer": 1,
+      "explanation": "Assume the original number is 100. After a 20% increase it becomes 120. After a 20% decrease it becomes 96. Net decrease = 4%."
+    },
+    {
+      "id": 2,
+      "section": "Profit and Loss",
+      "question": "An article is purchased for ₹800 and sold for ₹920. Find the profit percentage.",
+      "options": ["10%", "12%", "15%", "20%"],
+      "answer": 2,
+      "explanation": "Profit = 920 − 800 = ₹120. Profit percentage = (120/800) × 100 = 15%."
+    },
+    {
+      "id": 3,
+      "section": "Time and Work",
+      "question": "A can complete a job in 12 days and B can complete it in 18 days. How many days will they take working together?",
+      "options": ["6 days", "7.2 days", "8 days", "9 days"],
+      "answer": 1,
+      "explanation": "Combined daily work = 1/12 + 1/18 = 5/36. Time = 36/5 = 7.2 days."
+    },
+    {
+      "id": 4,
+      "section": "Simple Interest",
+      "question": "Find the simple interest on ₹5,000 at 8% per annum for 3 years.",
+      "options": ["₹1,000", "₹1,100", "₹1,200", "₹1,400"],
+      "answer": 2,
+      "explanation": "SI = (P × R × T)/100 = (5000 × 8 × 3)/100 = ₹1,200."
+    },
+    {
+      "id": 5,
+      "section": "Ratio and Proportion",
+      "question": "Two numbers are in the ratio 3:5 and their sum is 64. Find the smaller number.",
+      "options": ["18", "21", "24", "30"],
+      "answer": 2,
+      "explanation": "Total parts = 3 + 5 = 8. One part = 64/8 = 8. Smaller number = 3 × 8 = 24."
+    },
+    {
+      "id": 6,
+      "section": "Algebra",
+      "question": "If x + 1/x = 5, find the value of x² + 1/x².",
+      "options": ["21", "23", "25", "27"],
+      "answer": 1,
+      "explanation": "Squaring gives x² + 2 + 1/x² = 25. Therefore, x² + 1/x² = 23."
+    },
+    {
+      "id": 7,
+      "section": "Average",
+      "question": "The average of 8 numbers is 24. If one number, 32, is removed, find the average of the remaining numbers.",
+      "options": ["21", "22", "22.86", "23"],
+      "answer": 2,
+      "explanation": "Total = 8 × 24 = 192. Remaining total = 192 − 32 = 160. New average = 160/7 ≈ 22.86."
+    },
+    {
+      "id": 8,
+      "section": "Time, Speed and Distance",
+      "question": "A train travels at 72 km/h. How much distance does it cover in 25 seconds?",
+      "options": ["400 m", "450 m", "500 m", "550 m"],
+      "answer": 2,
+      "explanation": "72 km/h = 20 m/s. Distance = speed × time = 20 × 25 = 500 m."
+    },
+    {
+      "id": 9,
+      "section": "Mensuration",
+      "question": "Find the area of a circle with radius 7 cm. Use π = 22/7.",
+      "options": ["144 cm²", "154 cm²", "164 cm²", "176 cm²"],
+      "answer": 1,
+      "explanation": "Area = πr² = (22/7) × 7 × 7 = 154 cm²."
+    },
+    {
+      "id": 10,
+      "section": "Trigonometry",
+      "question": "If sin θ = 3/5 and θ is an acute angle, find cos θ.",
+      "options": ["2/5", "3/4", "4/5", "5/4"],
+      "answer": 2,
+      "explanation": "Using sin²θ + cos²θ = 1, cos θ = √(1 − 9/25) = √(16/25) = 4/5."
+    }
+  ]
 }
