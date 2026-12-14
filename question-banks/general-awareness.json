@@ -131,6 +131,55 @@
       ],
       "answer": 2,
       "explanation": "The headquarters of the Indian Space Research Organisation is located in Bengaluru, Karnataka."
-    }
+    },
+    
+[
+  {
+    "id": 11,
+    "question": "Who is known as the chief architect of the Indian Constitution?",
+    "options": [
+      "Mahatma Gandhi",
+      "Dr. B. R. Ambedkar",
+      "Jawaharlal Nehru",
+      "Sardar Vallabhbhai Patel"
+    ],
+    "answer": 1,
+    "explanation": "Dr. B. R. Ambedkar chaired the Drafting Committee of the Constituent Assembly."
+  },
+  {
+    "id": 12,
+    "question": "In which year did the Revolt of 1857 begin?",
+    "options": ["1757", "1857", "1885", "1905"],
+    "answer": 1,
+    "explanation": "The Revolt of 1857 began at Meerut and spread to several parts of India."
+  },
+  {
+    "id": 13,
+    "question": "Which is the longest river flowing entirely within India?",
+    "options": ["Ganga", "Godavari", "Yamuna", "Narmada"],
+    "answer": 1,
+    "explanation": "The Godavari is the longest river flowing entirely within India's geographical boundaries."
+  },
+  {
+    "id": 14,
+    "question": "Which institution is responsible for issuing currency notes in India, except the one-rupee note?",
+    "options": [
+      "State Bank of India",
+      "Ministry of Finance",
+      "Reserve Bank of India",
+      "NITI Aayog"
+    ],
+    "answer": 2,
+    "explanation": "The Reserve Bank of India issues banknotes, while the one-rupee note is issued by the Government of India."
+  },
+  {
+    "id": 15,
+    "question": "Where is the headquarters of the Indian Space Research Organisation (ISRO) located?",
+    "options": ["Hyderabad", "New Delhi", "Bengaluru", "Chennai"],
+    "answer": 2,
+    "explanation": "ISRO headquarters is located in Bengaluru, Karnataka."
+  }
+]
+    
   ]
 }
