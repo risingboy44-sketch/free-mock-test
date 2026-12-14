@@ -1,4 +1,136 @@
+
 {
   "subject": "Mechanical Engineering",
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "section": "Thermodynamics",
+      "question": "The first law of thermodynamics is based on the principle of:",
+      "options": [
+        "Conservation of mass",
+        "Conservation of energy",
+        "Conservation of momentum",
+        "Conservation of entropy"
+      ],
+      "answer": 1,
+      "explanation": "The first law states that energy can neither be created nor destroyed; it can only be transformed."
+    },
+    {
+      "id": 2,
+      "section": "Strength of Materials",
+      "question": "The SI unit of Young's modulus is:",
+      "options": [
+        "Newton",
+        "Joule",
+        "Pascal",
+        "Watt"
+      ],
+      "answer": 2,
+      "explanation": "Young's modulus is the ratio of stress to strain. Its SI unit is Pascal (N/m²)."
+    },
+    {
+      "id": 3,
+      "section": "Fluid Mechanics",
+      "question": "The SI unit of kinematic viscosity is:",
+      "options": [
+        "m²/s",
+        "m/s",
+        "N/m²",
+        "kg/m³"
+      ],
+      "answer": 0,
+      "explanation": "Kinematic viscosity is the ratio of dynamic viscosity to density. Its SI unit is m²/s."
+    },
+    {
+      "id": 4,
+      "section": "Manufacturing",
+      "question": "Which process is used to produce internal threads?",
+      "options": [
+        "Knurling",
+        "Tapping",
+        "Reaming",
+        "Facing"
+      ],
+      "answer": 1,
+      "explanation": "Tapping is the operation used to cut internal threads in a drilled hole."
+    },
+    {
+      "id": 5,
+      "section": "Machine Design",
+      "question": "The main function of a flywheel is to:",
+      "options": [
+        "Increase engine speed continuously",
+        "Store and release rotational energy",
+        "Reduce friction",
+        "Change direction of rotation"
+      ],
+      "answer": 1,
+      "explanation": "A flywheel stores rotational energy during excess energy periods and releases it when required."
+    },
+    {
+      "id": 6,
+      "section": "Heat Transfer",
+      "question": "Heat transfer through a solid metal rod mainly takes place by:",
+      "options": [
+        "Conduction",
+        "Convection",
+        "Radiation",
+        "Evaporation"
+      ],
+      "answer": 0,
+      "explanation": "Conduction is the primary mode of heat transfer through stationary solid metals."
+    },
+    {
+      "id": 7,
+      "section": "Theory of Machines",
+      "question": "A cam and follower mechanism is used to convert:",
+      "options": [
+        "Rotary motion into reciprocating or oscillating motion",
+        "Linear motion into rotary motion only",
+        "Heat energy into mechanical energy",
+        "Electrical energy into mechanical energy"
+      ],
+      "answer": 0,
+      "explanation": "A cam converts rotary motion into a prescribed reciprocating or oscillating motion of the follower."
+    },
+    {
+      "id": 8,
+      "section": "Engineering Materials",
+      "question": "Which of the following materials has the highest carbon content?",
+      "options": [
+        "Low carbon steel",
+        "Medium carbon steel",
+        "High carbon steel",
+        "Wrought iron"
+      ],
+      "answer": 2,
+      "explanation": "High carbon steel contains more carbon than low and medium carbon steels."
+    },
+    {
+      "id": 9,
+      "section": "Refrigeration",
+      "question": "The coefficient of performance of a refrigerator is:",
+      "options": [
+        "Work input / Refrigerating effect",
+        "Refrigerating effect / Work input",
+        "Heat rejected / Work input",
+        "Work input / Heat rejected"
+      ],
+      "answer": 1,
+      "explanation": "COP of a refrigerator is the refrigerating effect divided by the work input."
+    },
+    {
+      "id": 10,
+      "section": "IC Engines",
+      "question": "In a four-stroke petrol engine, the spark plug ignites:",
+      "options": [
+        "Diesel fuel",
+        "Air only",
+        "Air-fuel mixture",
+        "Lubricating oil"
+      ],
+      "answer": 2,
+      "explanation": "A spark plug ignites the compressed air-fuel mixture in a petrol engine."
+    }
+  ]
 }
