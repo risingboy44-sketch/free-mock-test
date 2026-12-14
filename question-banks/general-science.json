@@ -81,7 +81,51 @@
       "options": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
       "answer": 3,
       "explanation": "Sunlight, particularly UVB radiation, helps the skin produce vitamin D3."
-    }
+    },
+    
+[
+  {
+    "id": 11,
+    "question": "Which law states that the pressure of a fixed mass of gas is inversely proportional to its volume at constant temperature?",
+    "options": [
+      "Charles's law",
+      "Boyle's law",
+      "Gay-Lussac's law",
+      "Avogadro's law"
+    ],
+    "answer": 1,
+    "explanation": "Boyle's law states that P × V = constant for a fixed mass of gas at constant temperature."
+  },
+  {
+    "id": 12,
+    "question": "The SI unit of electrical resistance is:",
+    "options": ["Volt", "Ampere", "Ohm", "Watt"],
+    "answer": 2,
+    "explanation": "Electrical resistance is measured in ohms (Ω)."
+  },
+  {
+    "id": 13,
+    "question": "Which gas is released during photosynthesis?",
+    "options": ["Carbon dioxide", "Nitrogen", "Oxygen", "Hydrogen"],
+    "answer": 2,
+    "explanation": "During photosynthesis, plants release oxygen as a by-product."
+  },
+  {
+    "id": 14,
+    "question": "What is the chemical formula of baking soda?",
+    "options": ["NaCl", "NaOH", "NaHCO₃", "Na₂CO₃"],
+    "answer": 2,
+    "explanation": "Baking soda is sodium hydrogen carbonate, with the chemical formula NaHCO₃."
+  },
+  {
+    "id": 15,
+    "question": "Which part of the human brain controls body balance and coordination?",
+    "options": ["Cerebrum", "Cerebellum", "Medulla", "Hypothalamus"],
+    "answer": 1,
+    "explanation": "The cerebellum coordinates voluntary movements and helps maintain posture and balance."
+  }
+]
+    
   ]
 }
 
