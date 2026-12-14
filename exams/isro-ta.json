@@ -1,0 +1,14 @@
+{
+  "exam": "ISRO Technical Assistant Mechanical",
+  "duration": 90,
+  "totalQuestions": 80,
+  "marksPerCorrect": 1,
+  "negativeMarking": 0.33,
+  "subjects": [
+    {
+      "name": "Mechanical Engineering",
+      "bank": "mechanical",
+      "count": 80
+    }
+  ]
+}
