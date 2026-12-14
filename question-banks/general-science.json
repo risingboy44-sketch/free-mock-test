@@ -1,4 +1,87 @@
+
 {
   "subject": "General Science",
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "section": "Physics",
+      "question": "What is the SI unit of electric resistance?",
+      "options": ["Volt", "Ampere", "Ohm", "Watt"],
+      "answer": 2,
+      "explanation": "The SI unit of electrical resistance is the ohm (Ω)."
+    },
+    {
+      "id": 2,
+      "section": "Physics",
+      "question": "Which law explains the relationship between current, voltage and resistance?",
+      "options": ["Newton's law", "Ohm's law", "Faraday's law", "Hooke's law"],
+      "answer": 1,
+      "explanation": "Ohm's law states that V = IR, where V is voltage, I is current and R is resistance."
+    },
+    {
+      "id": 3,
+      "section": "Physics",
+      "question": "The speed of light in vacuum is approximately:",
+      "options": ["3 × 10⁶ m/s", "3 × 10⁷ m/s", "3 × 10⁸ m/s", "3 × 10⁹ m/s"],
+      "answer": 2,
+      "explanation": "The speed of light in vacuum is approximately 3 × 10⁸ metres per second."
+    },
+    {
+      "id": 4,
+      "section": "Physics",
+      "question": "Which instrument is used to measure atmospheric pressure?",
+      "options": ["Thermometer", "Barometer", "Hygrometer", "Ammeter"],
+      "answer": 1,
+      "explanation": "A barometer measures atmospheric pressure."
+    },
+    {
+      "id": 5,
+      "section": "Physics",
+      "question": "Which type of mirror is used as a rear-view mirror in vehicles?",
+      "options": ["Plane mirror", "Concave mirror", "Convex mirror", "Cylindrical mirror"],
+      "answer": 2,
+      "explanation": "A convex mirror provides a wider field of view and forms an erect, diminished image."
+    },
+    {
+      "id": 6,
+      "section": "Chemistry",
+      "question": "What is the chemical formula of common salt?",
+      "options": ["NaOH", "NaCl", "HCl", "KCl"],
+      "answer": 1,
+      "explanation": "Common salt is sodium chloride, with the chemical formula NaCl."
+    },
+    {
+      "id": 7,
+      "section": "Chemistry",
+      "question": "The pH value of a neutral solution at 25°C is:",
+      "options": ["0", "5", "7", "14"],
+      "answer": 2,
+      "explanation": "At 25°C, a neutral aqueous solution has a pH of 7."
+    },
+    {
+      "id": 8,
+      "section": "Chemistry",
+      "question": "Which gas is released when an acid reacts with a metal?",
+      "options": ["Oxygen", "Nitrogen", "Hydrogen", "Carbon dioxide"],
+      "answer": 2,
+      "explanation": "Many acids react with metals to produce a salt and hydrogen gas."
+    },
+    {
+      "id": 9,
+      "section": "Biology",
+      "question": "Which organelle is known as the powerhouse of the cell?",
+      "options": ["Nucleus", "Ribosome", "Mitochondrion", "Golgi body"],
+      "answer": 2,
+      "explanation": "Mitochondria produce most of the ATP used by the cell through cellular respiration."
+    },
+    {
+      "id": 10,
+      "section": "Biology",
+      "question": "Which vitamin is produced in the skin in response to sunlight?",
+      "options": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+      "answer": 3,
+      "explanation": "Sunlight, particularly UVB radiation, helps the skin produce vitamin D3."
+    }
+  ]
 }
+
