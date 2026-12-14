@@ -1,4 +1,18 @@
 {
   "subject": "Reasoning",
-  "questions": []
+  "questions": [
+    {
+      "id": 1,
+      "section": "Logical Reasoning",
+      "question": "If 2 + 3 = 5, what is 5 + 4?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "5+4=9"
+    }
+  ]
 }
