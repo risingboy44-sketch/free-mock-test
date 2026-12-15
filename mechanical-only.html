@@ -48,12 +48,12 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 <section id="startScreen">
 <h2>Mechanical Engineering Mock Test</h2>
 <div class="startinfo">
-<p><b>Total Questions:</b> 100</p>
-<p><b>Duration:</b> 90 minutes</p>
+<p><b>Total Questions:</b> 50</p>
+<p><b>Duration:</b> 40 minutes</p>
 <p><b>Correct Answer:</b> +1 mark</p>
 <p><b>Incorrect Answer:</b> −0.33 mark</p>
 <p><b>Unattempted:</b> 0 mark</p>
-<p>Questions are selected randomly from your Mechanical Engineering question bank. The test starts only when the bank contains at least 100 valid questions.</p>
+<p>Questions are selected randomly from your Mechanical Engineering question bank. The test starts only when the bank contains at least 50 valid questions.</p>
 </div>
 <p id="loadStatus" class="notice">Loading exam configuration and question bank…</p>
 <button class="primary" id="startBtn" disabled>Start Test</button>
@@ -118,7 +118,7 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 <script>
 const CONFIG_URL = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/exams/mechanical-only.json";
 const BANK_BASE = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/question-banks/";
-const TOTAL = 100, DURATION_SECONDS = 90 * 60, CORRECT_MARK = 1, NEGATIVE_MARK = 0.33;
+const TOTAL = 50, DURATION_SECONDS = 40 * 60, CORRECT_MARK = 1, NEGATIVE_MARK = 0.33;
 let questions=[], current=0, answers=[], visited=[], marked=[], remaining=DURATION_SECONDS, timerHandle=null, submitted=false;
 
 const $ = id => document.getElementById(id);
@@ -129,17 +129,17 @@ async function loadBank(){
  try{
   const cr=await fetch(CONFIG_URL,{cache:"no-store"}); if(!cr.ok) throw new Error("Could not load mechanical-only.json ("+cr.status+").");
   const config=await cr.json();
-  if(config.totalQuestions!==100 || config.duration!==90) throw new Error("Exam configuration must specify 100 questions and 90 minutes.");
+  if(config.totalQuestions!==50 || config.duration!==40) throw new Error("Exam configuration must specify 50 questions and 40 minutes.");
   const subject=(config.subjects||[]).find(s=>s.bank==="mechanical");
   if(!subject) throw new Error('The config must contain a subject with bank: "mechanical".');
   const br=await fetch(BANK_BASE+subject.bank+".json",{cache:"no-store"}); if(!br.ok) throw new Error("Could not load mechanical.json ("+br.status+").");
   const bank=await br.json(); const raw=Array.isArray(bank)?bank:bank.questions;
   if(!Array.isArray(raw)) throw new Error("Mechanical bank must contain a questions array.");
   const clean=raw.filter(validQuestion);
-  if(clean.length<100) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 100 are required.");
+  if(clean.length<100) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
   questions=shuffle(clean).slice(0,100).map((q,i)=>({...q,sourceId:q.id??i+1}));
   answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
-  status.textContent="Ready. "+clean.length+" valid mechanical questions found. 100 will be selected randomly.";
+  status.textContent="Ready. "+clean.length+" valid mechanical questions found. 50 will be selected randomly.";
   $("startBtn").disabled=false;
  }catch(e){status.textContent="Loading error: "+e.message+" Check the JSON file paths and bank format.";status.style.color="#b42318";}
 }
