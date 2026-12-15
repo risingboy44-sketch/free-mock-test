@@ -7,8 +7,10 @@
 <style>
 :root{--blue:#174a8b;--blue2:#2367b1;--light:#eef4fb;--green:#238447;--red:#c53b3b;--orange:#d58a18;--ink:#202936;--muted:#667085;--line:#d7dee8}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f5f8;color:var(--ink)}
-header{background:var(--blue);color:white;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0}header small{font-size:12px;opacity:.9}
+header{background:#123b6b;color:white;padding:25px 16px 22px;text-align:center;display:block}
+header h1{font-size:23px;margin:0 0 8px}header small{font-size:15px;opacity:.95}
+.testbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 4%;display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:17px}
+.testbar .timer{background:transparent;color:#c43131;padding:0;font-size:23px;border-radius:0}
 .wrap{max-width:1200px;margin:auto;padding:12px}
 .topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:white;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
@@ -39,21 +41,19 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 .resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.resultbox{padding:14px;border:1px solid var(--line);border-radius:8px;text-align:center}.resultbox b{display:block;font-size:23px}
 .reviewitem{padding:14px 0;border-bottom:1px solid var(--line)}.correcttxt{color:var(--green);font-weight:bold}.wrongtxt{color:var(--red);font-weight:bold}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}.palettegrid{grid-template-columns:repeat(8,1fr)}.questionarea{padding:14px}.qtext{font-size:16px}}
-@media(max-width:420px){header h1{font-size:14px}.timer{font-size:17px}.palettegrid{grid-template-columns:repeat(6,1fr)}button{padding:10px 11px}}
+@media(max-width:420px){header h1{font-size:21px}.testbar{font-size:16px;padding:13px 18px}.testbar .timer{font-size:22px}.palettegrid{grid-template-columns:repeat(6,1fr)}button{padding:10px 11px}}
 </style>
 </head>
 <body>
-<header><div><h1>Mechanical Only Mock Test</h1><small>Computer Based Test • Practice Mode</small></div><div class="timer" id="timer">40:00</div></header>
+<header><h1>Mechanical Only CBT Mock Test</h1><small>Computer Based Test Practice</small></header>
+<div class="testbar"><span>Mechanical Only</span><span class="timer" id="timer">40:00</span></div>
 
 <section id="startScreen">
 <h2>Mechanical Only Mock Test</h2>
 <div class="startinfo">
-<p><b>Total Questions:</b> 50</p>
-<p><b>Duration:</b> 40 minutes</p>
-<p><b>Correct Answer:</b> +1 mark</p>
-<p><b>Incorrect Answer:</b> −0.33 mark</p>
-<p><b>Unattempted:</b> 0 mark</p>
-<p>Questions are selected randomly from your Mechanical question bank. The test starts only when the bank contains at least 50 valid questions.</p>
+<p><b>Duration:</b> 40 minutes | <b>Total Questions:</b> 50</p>
+<p>Questions are randomly selected from the Mechanical question bank. Each question appears only once in this attempt.</p>
+<p><b>Marking:</b> +1 for correct answer | −0.33 for incorrect answer</p>
 </div>
 <p id="loadStatus" class="notice">Loading exam configuration and question bank…</p>
 <button class="primary" id="startBtn" disabled>Start Test</button>
@@ -139,7 +139,7 @@ async function loadBank(){
   if(clean.length<50) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
   questions=shuffle(clean).slice(0,100).map((q,i)=>({...q,sourceId:q.id??i+1}));
   answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
-  status.textContent="Ready. "+clean.length+" valid mechanical questions found. 50 will be selected randomly.";
+  status.textContent="";
   $("startBtn").disabled=false;
  }catch(e){status.textContent="Loading error: "+e.message+" Check the JSON file paths and bank format.";status.style.color="#b42318";}
 }
