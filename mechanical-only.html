@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanical Engineering Mock Test</title>
+<style>
+:root{--blue:#174a8b;--blue2:#2367b1;--light:#eef4fb;--green:#238447;--red:#c53b3b;--orange:#d58a18;--ink:#202936;--muted:#667085;--line:#d7dee8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f5f8;color:var(--ink)}
+header{background:var(--blue);color:white;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0}header small{font-size:12px;opacity:.9}
+.wrap{max-width:1200px;margin:auto;padding:12px}
+.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:white;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.timer{font-weight:bold;font-size:20px;color:#fff;background:#102f59;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.panelhead{background:#eaf0f7;padding:12px 15px;border-bottom:1px solid var(--line);font-weight:bold;display:flex;justify-content:space-between;gap:8px}
+.questionarea{padding:18px;min-height:330px}.qmeta{font-size:13px;color:var(--muted);margin-bottom:16px}
+.qtext{font-size:17px;line-height:1.55;white-space:pre-wrap;margin-bottom:18px}
+.options{display:grid;gap:10px}.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:7px;cursor:pointer;line-height:1.4}
+.option:hover{background:#f7faff}.option.selected{border:2px solid var(--blue2);background:#eef5ff;padding:11px}
+.option input{margin-top:3px;accent-color:var(--blue2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 15px;border-top:1px solid var(--line);background:#fafbfd}
+button{border:0;border-radius:5px;padding:10px 13px;font-weight:600;cursor:pointer;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);color:white}.success{background:var(--green);color:white}.warning{background:var(--orange);color:white}.plain{background:#e8edf3;color:#263445}.danger{background:var(--red);color:white}
+.palette{padding:13px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:11px;margin-bottom:13px}
+.legend span{display:flex;align-items:center;gap:6px}.dot{width:13px;height:13px;border-radius:3px;display:inline-block;border:1px solid #b8c2ce}
+.dot.answered{background:var(--green);border-color:var(--green)}.dot.notanswered{background:var(--red);border-color:var(--red)}.dot.review{background:#7653a6;border-color:#7653a6}.dot.notvisited{background:#fff}
+.palettegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pbtn{padding:9px 0;background:#fff;border:1px solid #cbd3de;color:#263445}
+.pbtn.answered{background:var(--green);color:white;border-color:var(--green)}.pbtn.notanswered{background:var(--red);color:white;border-color:var(--red)}
+.pbtn.review{background:#7653a6;color:white;border-color:#7653a6}.pbtn.current{outline:3px solid #f2c14e;outline-offset:1px}
+.sidefoot{padding:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.notice{font-size:12px;color:var(--muted);line-height:1.45}
+#startScreen,#resultScreen{max-width:720px;margin:35px auto;padding:24px;background:white;border:1px solid var(--line);border-radius:10px}
+#startScreen h2,#resultScreen h2{margin-top:0;color:var(--blue)}
+.hidden{display:none!important}.startinfo{line-height:1.8;color:#344054}
+.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.resultbox{padding:14px;border:1px solid var(--line);border-radius:8px;text-align:center}.resultbox b{display:block;font-size:23px}
+.reviewitem{padding:14px 0;border-bottom:1px solid var(--line)}.correcttxt{color:var(--green);font-weight:bold}.wrongtxt{color:var(--red);font-weight:bold}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}.palettegrid{grid-template-columns:repeat(8,1fr)}.questionarea{padding:14px}.qtext{font-size:16px}}
+@media(max-width:420px){header h1{font-size:14px}.timer{font-size:17px}.palettegrid{grid-template-columns:repeat(6,1fr)}button{padding:10px 11px}}
+</style>
+</head>
+<body>
+<header><div><h1>Mechanical Engineering Mock Test</h1><small>Computer Based Test • Practice Mode</small></div><div class="timer" id="timer">90:00</div></header>
+
+<section id="startScreen">
+<h2>Mechanical Engineering Mock Test</h2>
+<div class="startinfo">
+<p><b>Total Questions:</b> 100</p>
+<p><b>Duration:</b> 90 minutes</p>
+<p><b>Correct Answer:</b> +1 mark</p>
+<p><b>Incorrect Answer:</b> −0.33 mark</p>
+<p><b>Unattempted:</b> 0 mark</p>
+<p>Questions are selected randomly from your Mechanical Engineering question bank. The test starts only when the bank contains at least 100 valid questions.</p>
+</div>
+<p id="loadStatus" class="notice">Loading exam configuration and question bank…</p>
+<button class="primary" id="startBtn" disabled>Start Test</button>
+</section>
+
+<main id="testScreen" class="wrap hidden">
+<div class="topstats">
+<div class="stat"><b id="answeredCount">0</b><span>Answered</span></div>
+<div class="stat"><b id="notAnsweredCount">0</b><span>Not Answered</span></div>
+<div class="stat"><b id="reviewCount">0</b><span>Marked for Review</span></div>
+<div class="stat"><b id="notVisitedCount">100</b><span>Not Visited</span></div>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="panelhead"><span>Mechanical Engineering</span><span id="qNumber">Question 1 of 100</span></div>
+<div class="questionarea">
+<div class="qmeta" id="qMeta">Question No. 1</div>
+<div class="qtext" id="questionText"></div>
+<div class="options" id="options"></div>
+</div>
+<div class="actions">
+<button class="plain" id="clearBtn">Clear Response</button>
+<button class="plain" id="prevBtn">Previous</button>
+<button class="warning" id="reviewBtn">Mark for Review &amp; Next</button>
+<button class="success" id="saveBtn">Save &amp; Next</button>
+<button class="primary" id="nextBtn">Next</button>
+</div>
+</section>
+<aside class="panel">
+<div class="panelhead">Question Palette</div>
+<div class="palette">
+<div class="legend">
+<span><i class="dot answered"></i>Answered</span>
+<span><i class="dot notanswered"></i>Not Answered</span>
+<span><i class="dot review"></i>Review</span>
+<span><i class="dot notvisited"></i>Not Visited</span>
+</div>
+<div class="palettegrid" id="palette"></div>
+</div>
+<div class="sidefoot">
+<div class="notice">Click any question number to move directly to that question.</div>
+<button class="danger" id="submitBtn">Submit Test</button>
+</div>
+</aside>
+</div>
+</main>
+
+<section id="resultScreen" class="hidden">
+<h2>Test Result</h2><p id="resultMessage"></p>
+<div class="resultgrid">
+<div class="resultbox"><b id="score">0</b><span>Score</span></div>
+<div class="resultbox"><b id="accuracy">0%</b><span>Accuracy</span></div>
+<div class="resultbox"><b id="correctResult">0</b><span>Correct</span></div>
+<div class="resultbox"><b id="wrongResult">0</b><span>Incorrect</span></div>
+<div class="resultbox"><b id="unattemptedResult">0</b><span>Unattempted</span></div>
+<div class="resultbox"><b id="timeUsed">00:00</b><span>Time Used</span></div>
+</div>
+<button class="primary" id="reviewAnswersBtn">Review Answers</button>
+<div id="answerReview" class="hidden"></div>
+</section>
+
+<script>
+const CONFIG_URL = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/exams/mechanical-only.json";
+const BANK_BASE = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/question-banks/";
+const TOTAL = 100, DURATION_SECONDS = 90 * 60, CORRECT_MARK = 1, NEGATIVE_MARK = 0.33;
+let questions=[], current=0, answers=[], visited=[], marked=[], remaining=DURATION_SECONDS, timerHandle=null, submitted=false;
+
+const $ = id => document.getElementById(id);
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function validQuestion(q){return q && typeof q.question==="string" && Array.isArray(q.options) && q.options.length===4 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<=3;}
+async function loadBank(){
+ const status=$("loadStatus");
+ try{
+  const cr=await fetch(CONFIG_URL,{cache:"no-store"}); if(!cr.ok) throw new Error("Could not load mechanical-only.json ("+cr.status+").");
+  const config=await cr.json();
+  if(config.totalQuestions!==100 || config.duration!==90) throw new Error("Exam configuration must specify 100 questions and 90 minutes.");
+  const subject=(config.subjects||[]).find(s=>s.bank==="mechanical");
+  if(!subject) throw new Error('The config must contain a subject with bank: "mechanical".');
+  const br=await fetch(BANK_BASE+subject.bank+".json",{cache:"no-store"}); if(!br.ok) throw new Error("Could not load mechanical.json ("+br.status+").");
+  const bank=await br.json(); const raw=Array.isArray(bank)?bank:bank.questions;
+  if(!Array.isArray(raw)) throw new Error("Mechanical bank must contain a questions array.");
+  const clean=raw.filter(validQuestion);
+  if(clean.length<100) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 100 are required.");
+  questions=shuffle(clean).slice(0,100).map((q,i)=>({...q,sourceId:q.id??i+1}));
+  answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
+  status.textContent="Ready. "+clean.length+" valid mechanical questions found. 100 will be selected randomly.";
+  $("startBtn").disabled=false;
+ }catch(e){status.textContent="Loading error: "+e.message+" Check the JSON file paths and bank format.";status.style.color="#b42318";}
+}
+function startTest(){ $("startScreen").classList.add("hidden");$("testScreen").classList.remove("hidden");renderPalette();showQuestion(0);updateCounts();startTimer();}
+function showQuestion(i){current=i;visited[i]=true;const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").textContent=q.question;
+ const box=$("options");box.innerHTML="";
+ q.options.forEach((opt,k)=>{const label=document.createElement("label");label.className="option"+(answers[i]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[i]===k;radio.addEventListener("change",()=>{answers[current]=k;renderOptions();updateCounts();renderPalette();});const text=document.createElement("span");text.textContent=`${String.fromCharCode(65+k)}. ${opt}`;label.append(radio,text);box.append(label);});
+ $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===TOTAL-1;renderPalette();updateCounts();}
+function renderOptions(){const labels=$("options").querySelectorAll(".option");labels.forEach((el,k)=>{el.classList.toggle("selected",answers[current]===k);el.querySelector("input").checked=answers[current]===k;});}
+function statusOf(i){if(marked[i])return "review";if(answers[i]!==null)return "answered";if(visited[i])return "notanswered";return "notvisited";}
+function renderPalette(){const p=$("palette");p.innerHTML="";for(let i=0;i<TOTAL;i++){const b=document.createElement("button");b.className="pbtn "+statusOf(i)+(i===current?" current":"");b.textContent=i+1;b.addEventListener("click",()=>showQuestion(i));p.append(b);}}
+function updateCounts(){let a=0,n=0,r=0,v=0;for(let i=0;i<TOTAL;i++){if(answers[i]!==null)a++;if(visited[i]&&answers[i]===null&&!marked[i])n++;if(marked[i])r++;if(!visited[i])v++;}$("answeredCount").textContent=a;$("notAnsweredCount").textContent=n;$("reviewCount").textContent=r;$("notVisitedCount").textContent=v;}
+function moveNext(){if(current<TOTAL-1)showQuestion(current+1);}
+function startTimer(){updateTimer();timerHandle=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timerHandle);submitTest(true);}},1000);}
+function updateTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(remaining<=300)$("timer").style.background="#9f2525";}
+function submitTest(auto=false){if(submitted)return;const unanswered=answers.filter(a=>a===null).length;if(!auto&&!confirm(`Submit your test? ${unanswered} question(s) are unanswered.`))return;submitted=true;clearInterval(timerHandle);
+ let correct=0,wrong=0,unattempted=0;questions.forEach((q,i)=>{if(answers[i]===null)unattempted++;else if(answers[i]===q.answer)correct++;else wrong++;});
+ const score=correct*CORRECT_MARK-wrong*NEGATIVE_MARK;const attempted=correct+wrong;const accuracy=attempted?correct/attempted*100:0;
+ $("testScreen").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultMessage").textContent=auto?"Time is over. Your test has been submitted.":"Your test has been submitted.";
+ $("score").textContent=score.toFixed(2);$("accuracy").textContent=accuracy.toFixed(2)+"%";$("correctResult").textContent=correct;$("wrongResult").textContent=wrong;$("unattemptedResult").textContent=unattempted;
+ const used=DURATION_SECONDS-remaining;$("timeUsed").textContent=String(Math.floor(used/60)).padStart(2,"0")+":"+String(used%60).padStart(2,"0");
+}
+function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidden");if(!box.dataset.loaded){box.innerHTML=questions.map((q,i)=>{const chosen=answers[i]===null?"Not attempted":String.fromCharCode(65+answers[i])+". "+q.options[answers[i]];const correct=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];const explanation=q.explanation?`<p>${escapeHtml(q.explanation)}</p>`:"";return `<div class="reviewitem"><b>Q${i+1}. ${escapeHtml(q.question)}</b><p>Your answer: <span class="${answers[i]===q.answer?"correcttxt":"wrongtxt"}">${escapeHtml(chosen)}</span></p><p>Correct answer: <span class="correcttxt">${escapeHtml(correct)}</span></p>${explanation}</div>`;}).join("");box.dataset.loaded="1";}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").addEventListener("click",startTest);
+$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();});
+$("prevBtn").addEventListener("click",()=>showQuestion(current-1));
+$("nextBtn").addEventListener("click",moveNext);
+$("saveBtn").addEventListener("click",()=>{marked[current]=false;moveNext();updateCounts();renderPalette();});
+$("reviewBtn").addEventListener("click",()=>{marked[current]=true;moveNext();updateCounts();renderPalette();});
+$("submitBtn").addEventListener("click",()=>submitTest(false));
+$("reviewAnswersBtn").addEventListener("click",reviewAnswers);
+loadBank();
+</script>
+</body>
+</html>
