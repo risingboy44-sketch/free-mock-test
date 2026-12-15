@@ -42,6 +42,7 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 .reviewitem{padding:14px 0;border-bottom:1px solid var(--line)}.correcttxt{color:var(--green);font-weight:bold}.wrongtxt{color:var(--red);font-weight:bold}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}.palettegrid{grid-template-columns:repeat(8,1fr)}.questionarea{padding:14px}.qtext{font-size:16px}}
 @media(max-width:420px){header h1{font-size:21px}.testbar{font-size:16px;padding:13px 18px}.testbar .timer{font-size:22px}.palettegrid{grid-template-columns:repeat(6,1fr)}button{padding:10px 11px}}
+sub{font-size:.75em;vertical-align:sub;line-height:0}
 </style>
 </head>
 <body>
@@ -144,9 +145,9 @@ async function loadBank(){
  }catch(e){status.textContent="Loading error: "+e.message+" Check the JSON file paths and bank format.";status.style.color="#b42318";}
 }
 function startTest(){ $("startScreen").classList.add("hidden");$("testScreen").classList.remove("hidden");renderPalette();showQuestion(0);updateCounts();startTimer();}
-function showQuestion(i){current=i;visited[i]=true;const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").textContent=q.question;
+function showQuestion(i){current=i;visited[i]=true;const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").innerHTML=formatText(q.question);
  const box=$("options");box.innerHTML="";
- q.options.forEach((opt,k)=>{const label=document.createElement("label");label.className="option"+(answers[i]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[i]===k;radio.addEventListener("change",()=>{answers[current]=k;renderOptions();updateCounts();renderPalette();});const text=document.createElement("span");text.textContent=`${String.fromCharCode(65+k)}. ${opt}`;label.append(radio,text);box.append(label);});
+ q.options.forEach((opt,k)=>{const label=document.createElement("label");label.className="option"+(answers[i]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[i]===k;radio.addEventListener("change",()=>{answers[current]=k;renderOptions();updateCounts();renderPalette();});const text=document.createElement("span");text.innerHTML=`${String.fromCharCode(65+k)}. ${formatText(opt)}`;label.append(radio,text);box.append(label);});
  $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===TOTAL-1;renderPalette();updateCounts();}
 function renderOptions(){const labels=$("options").querySelectorAll(".option");labels.forEach((el,k)=>{el.classList.toggle("selected",answers[current]===k);el.querySelector("input").checked=answers[current]===k;});}
 function statusOf(i){if(marked[i])return "review";if(answers[i]!==null)return "answered";if(visited[i])return "notanswered";return "notvisited";}
@@ -162,8 +163,9 @@ function submitTest(auto=false){if(submitted)return;const unanswered=answers.fil
  $("score").textContent=score.toFixed(2);$("accuracy").textContent=accuracy.toFixed(2)+"%";$("correctResult").textContent=correct;$("wrongResult").textContent=wrong;$("unattemptedResult").textContent=unattempted;
  const used=DURATION_SECONDS-remaining;$("timeUsed").textContent=String(Math.floor(used/60)).padStart(2,"0")+":"+String(used%60).padStart(2,"0");
 }
-function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidden");if(!box.dataset.loaded){box.innerHTML=questions.map((q,i)=>{const chosen=answers[i]===null?"Not attempted":String.fromCharCode(65+answers[i])+". "+q.options[answers[i]];const correct=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];const explanation=q.explanation?`<p>${escapeHtml(q.explanation)}</p>`:"";return `<div class="reviewitem"><b>Q${i+1}. ${escapeHtml(q.question)}</b><p>Your answer: <span class="${answers[i]===q.answer?"correcttxt":"wrongtxt"}">${escapeHtml(chosen)}</span></p><p>Correct answer: <span class="correcttxt">${escapeHtml(correct)}</span></p>${explanation}</div>`;}).join("");box.dataset.loaded="1";}}
+function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidden");if(!box.dataset.loaded){box.innerHTML=questions.map((q,i)=>{const chosen=answers[i]===null?"Not attempted":String.fromCharCode(65+answers[i])+". "+q.options[answers[i]];const correct=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];const cleanExplanation=q.explanation?String(q.explanation).replace(/Option\s*\d+\s+is\s+marked\s+correct\s+in\s+the\s+PDF\.?/gi,"").trim():"";const explanation=cleanExplanation?`<p>${formatText(cleanExplanation)}</p>`:"";return `<div class="reviewitem"><b>Q${i+1}. ${formatText(q.question)}</b><p>Your answer: <span class="${answers[i]===q.answer?"correcttxt":"wrongtxt"}">${formatText(chosen)}</span></p><p>Correct answer: <span class="correcttxt">${formatText(correct)}</span></p>${explanation}</div>`;}).join("");box.dataset.loaded="1";}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function formatText(value){return escapeHtml(value).replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");}
 $("startBtn").addEventListener("click",startTest);
 $("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();});
 $("prevBtn").addEventListener("click",()=>showQuestion(current-1));
