@@ -1,265 +1,849 @@
 
 {
   "subject": "Mechanical Engineering",
-  "questions": [
-    {
-      "id": 1,
-      "section": "Thermodynamics",
-      "question": "The first law of thermodynamics is based on the principle of:",
-      "options": [
-        "Conservation of mass",
-        "Conservation of energy",
-        "Conservation of momentum",
-        "Conservation of entropy"
-      ],
-      "answer": 1,
-      "explanation": "The first law states that energy can neither be created nor destroyed; it can only be transformed."
-    },
-    {
-      "id": 2,
-      "section": "Strength of Materials",
-      "question": "The SI unit of Young's modulus is:",
-      "options": [
-        "Newton",
-        "Joule",
-        "Pascal",
-        "Watt"
-      ],
-      "answer": 2,
-      "explanation": "Young's modulus is the ratio of stress to strain. Its SI unit is Pascal (N/m²)."
-    },
-    {
-      "id": 3,
-      "section": "Fluid Mechanics",
-      "question": "The SI unit of kinematic viscosity is:",
-      "options": [
-        "m²/s",
-        "m/s",
-        "N/m²",
-        "kg/m³"
-      ],
-      "answer": 0,
-      "explanation": "Kinematic viscosity is the ratio of dynamic viscosity to density. Its SI unit is m²/s."
-    },
-    {
-      "id": 4,
-      "section": "Manufacturing",
-      "question": "Which process is used to produce internal threads?",
-      "options": [
-        "Knurling",
-        "Tapping",
-        "Reaming",
-        "Facing"
-      ],
-      "answer": 1,
-      "explanation": "Tapping is the operation used to cut internal threads in a drilled hole."
-    },
-    {
-      "id": 5,
-      "section": "Machine Design",
-      "question": "The main function of a flywheel is to:",
-      "options": [
-        "Increase engine speed continuously",
-        "Store and release rotational energy",
-        "Reduce friction",
-        "Change direction of rotation"
-      ],
-      "answer": 1,
-      "explanation": "A flywheel stores rotational energy during excess energy periods and releases it when required."
-    },
-    {
-      "id": 6,
-      "section": "Heat Transfer",
-      "question": "Heat transfer through a solid metal rod mainly takes place by:",
-      "options": [
-        "Conduction",
-        "Convection",
-        "Radiation",
-        "Evaporation"
-      ],
-      "answer": 0,
-      "explanation": "Conduction is the primary mode of heat transfer through stationary solid metals."
-    },
-    {
-      "id": 7,
-      "section": "Theory of Machines",
-      "question": "A cam and follower mechanism is used to convert:",
-      "options": [
-        "Rotary motion into reciprocating or oscillating motion",
-        "Linear motion into rotary motion only",
-        "Heat energy into mechanical energy",
-        "Electrical energy into mechanical energy"
-      ],
-      "answer": 0,
-      "explanation": "A cam converts rotary motion into a prescribed reciprocating or oscillating motion of the follower."
-    },
-    {
-      "id": 8,
-      "section": "Engineering Materials",
-      "question": "Which of the following materials has the highest carbon content?",
-      "options": [
-        "Low carbon steel",
-        "Medium carbon steel",
-        "High carbon steel",
-        "Wrought iron"
-      ],
-      "answer": 2,
-      "explanation": "High carbon steel contains more carbon than low and medium carbon steels."
-    },
-    {
-      "id": 9,
-      "section": "Refrigeration",
-      "question": "The coefficient of performance of a refrigerator is:",
-      "options": [
-        "Work input / Refrigerating effect",
-        "Refrigerating effect / Work input",
-        "Heat rejected / Work input",
-        "Work input / Heat rejected"
-      ],
-      "answer": 1,
-      "explanation": "COP of a refrigerator is the refrigerating effect divided by the work input."
-    },
-    {
-      "id": 10,
-      "section": "IC Engines",
-      "question": "In a four-stroke petrol engine, the spark plug ignites:",
-      "options": [
-        "Diesel fuel",
-        "Air only",
-        "Air-fuel mixture",
-        "Lubricating oil"
-      ],
-      "answer": 2,
-      "explanation": "A spark plug ignites the compressed air-fuel mixture in a petrol engine."
-    },
-    
-
+  "questions": 
+  
+  [
+  {
+    "id": 1,
+    "question": "In the marking system \"A46H6V\" for a typical grinding wheel, what does the number 46 represent?",
+    "options": [
+      "Abrasive Bond type",
+      "Abrasive Structure number",
+      "Grain size",
+      "Grinding Wheel diameter in mm"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 2,
+    "question": "Which type of drilling machine CANNOT drill holes at an angle on its own?",
+    "options": [
+      "Radial drilling machine",
+      "Portable drilling machine (with Universal Head)",
+      "Universal drilling machine",
+      "Bench drilling machine"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
+  },
+  {
+    "id": 3,
+    "question": "If the diameter and thickness of a thin cylindrical vessel is doubled, the value of hoop stress will:",
+    "options": [
+      "Increase by 2 times",
+      "Increase by 4 times",
+      "Remains unchanged",
+      "Decrease by 2 times"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 4,
+    "question": "If the normal force acting on a sliding surface is doubled while keeping the surface conditions identical, how does the limiting friction force change?",
+    "options": [
+      "Becomes halved",
+      "Becomes constant",
+      "Becomes doubled",
+      "Becomes quadrupled"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 5,
+    "question": "The internal latent heat during steam formation is given by:",
+    "options": [
+      "h_fg + pv",
+      "h_fg - (pv / J)",
+      "h_fg × pv",
+      "h_fg / pv"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 6,
+    "question": "The quantity of heat absorbed by 1 kg of water when heated from 0 °C to its boiling point is called:",
+    "options": [
+      "Latent heat of vaporization",
+      "Sensible heat of water (hf)",
+      "Superheat",
+      "Internal energy"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 7,
+    "question": "Which of the following is NOT an advantage of the Multi-Stage Compression?",
+    "options": [
+      "Intercoolers are likely to be less expensive than the initial cost of a single-stage compressor.",
+      "The air can be cooled at pressures intermediate between intake and delivery pressures.",
+      "Multi-stage machines have better mechanical balance.",
+      "Improved volumetric efficiency is obtained since cooling reduces work input effectively."
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 8,
+    "question": "What is the primary function of the fixed blades in an axial-flow compressor?",
+    "options": [
+      "Increase air velocity",
+      "Increase air pressure",
+      "Change the direction of air flow",
+      "Reduce air velocity"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 9,
+    "question": "Which equation represents the discharge (Q) measured by a Venturi meter for an ideal fluid?",
+    "options": [
+      "Q = (A1 × A2 × √(2gH)) / (A1 + A2)",
+      "Q = (A1 × A2 × √(2gH)) / √(A1² − A2²)",
+      "Q = (A1 × A2 × √(2gH)) / (A1 − A2)",
+      "Q = A2 × √(2gH / A1)"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 10,
+    "question": "Which of the following terms refers to the radial distance between the pitch circle and the top of a tooth?",
+    "options": [
+      "Addendum",
+      "Dedendum",
+      "Clearance",
+      "Whole depth"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
   {
     "id": 11,
-    "question": "A tensile force of 100 kN acts on a bar having a cross-sectional area of 500 mm². What is the tensile stress?",
-    "options": ["100 MPa", "150 MPa", "200 MPa", "250 MPa"],
-    "answer": 2,
-    "explanation": "Stress = Force / Area = 100,000 / 500 = 200 N/mm² = 200 MPa."
+    "question": "What is the maximum angle that the total contact force can make with the normal to the contact surface?",
+    "options": [
+      "Angle of repose",
+      "Angle of friction",
+      "Angle of ladder",
+      "Angle of cone"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
   },
   {
     "id": 12,
-    "question": "A Carnot engine operates between 600 K and 300 K. What is its maximum thermal efficiency?",
-    "options": ["25%", "40%", "50%", "75%"],
+    "question": "A cylindrical boiler (thin cylindrical shell) has a diameter of 200 mm and the internal pressure is 3 MPa. If the circumferential stress is 50 MPa, the thickness of the shell (in mm) will be:",
+    "options": [
+      "10",
+      "12",
+      "6",
+      "8"
+    ],
     "answer": 2,
-    "explanation": "Efficiency = 1 − (T₂/T₁) = 1 − (300/600) = 0.5 or 50%."
+    "explanation": "Option 3 (6 mm, from t = p·d / (2·σ_c) = 3 × 200 / (2 × 50) = 6 mm) is marked correct in the PDF."
   },
   {
     "id": 13,
-    "question": "A lathe is machining a workpiece of 100 mm diameter at a cutting speed of approximately 31.4 m/min. Calculate the spindle speed.",
-    "options": ["50 rpm", "100 rpm", "150 rpm", "200 rpm"],
-    "answer": 1,
-    "explanation": "N = 1000V/(πD) = (1000 × 31.4)/(π × 100) ≈ 100 rpm."
+    "question": "What is the mathematical relationship between the angle of friction and the angle of repose for a block on a rough inclined plane?",
+    "options": [
+      "Angle of repose is twice the angle of friction.",
+      "Angle of repose is the complement of the angle of friction.",
+      "Angle of repose is exactly equal to the angle of friction.",
+      "Angle of repose is half the angle of friction."
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
   },
   {
     "id": 14,
-    "question": "A driving gear having 20 teeth rotates at 600 rpm and drives a gear having 60 teeth. What is the speed of the driven gear?",
-    "options": ["100 rpm", "200 rpm", "300 rpm", "600 rpm"],
+    "question": "What does the horizontal segment in a T-h diagram indicate during steam generation?",
+    "options": [
+      "Subcooled liquid",
+      "Phase change (latent heat addition)",
+      "Superheating",
+      "Cooling process"
+    ],
     "answer": 1,
-    "explanation": "N₂ = N₁ × T₁/T₂ = 600 × 20/60 = 200 rpm."
+    "explanation": "Option 2 is marked correct in the PDF."
   },
   {
     "id": 15,
-    "question": "A steel rod of length 2 m is heated through 50°C. If its coefficient of linear expansion is 12 × 10⁻⁶ /°C, calculate the increase in length.",
-    "options": ["0.6 mm", "1.0 mm", "1.2 mm", "2.4 mm"],
+    "question": "Determine the dryness fraction and state of steam if its specific entropy is 6.2 kJ/kg·K, given that the saturated liquid entropy (s_f) is 2.0 kJ/kg·K and the saturated vapor entropy (s_g) is 7.6 kJ/kg·K.",
+    "options": [
+      "0.25, Dry steam",
+      "0.75, Dry steam",
+      "0.75, Wet steam",
+      "0.25, Wet steam"
+    ],
     "answer": 2,
-    "explanation": "ΔL = αLΔT = 12 × 10⁻⁶ × 2 × 50 = 0.0012 m = 1.2 mm."
+    "explanation": "Option 3 is marked correct in the PDF."
   },
   {
     "id": 16,
-    "question": "A pump delivers water at 0.02 m³/s against a head of 10 m. If the pump efficiency is 80%, calculate the required input power. Take g = 9.81 m/s².",
-    "options": ["1.96 kW", "2.45 kW", "3.00 kW", "4.00 kW"],
-    "answer": 1,
-    "explanation": "Input power = ρgQH/η = (1000 × 9.81 × 0.02 × 10)/0.8 = 2452.5 W ≈ 2.45 kW."
+    "question": "The primary cause of friction between two surfaces is the:",
+    "options": [
+      "mass of the objects",
+      "smoothness of air",
+      "irregularities on the surfaces in contact",
+      "temperature of the surroundings"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
   },
   {
     "id": 17,
-    "question": "Which property of a material represents its resistance to indentation?",
-    "options": ["Toughness", "Hardness", "Ductility", "Malleability"],
-    "answer": 1,
-    "explanation": "Hardness is the resistance of a material to indentation, scratching and wear."
+    "question": "A beam is in equilibrium under a set of coplanar forces; which equation is not required for solving reactions?",
+    "options": [
+      "Sum of forces perpendicular to beam equals zero",
+      "Sum of forces parallel to beam equals zero",
+      "Sum of moments about any point equals zero",
+      "Sum of internal stresses equals zero"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
   },
   {
     "id": 18,
-    "question": "For steady flow through a horizontal pipe, which equation expresses Bernoulli's principle for an ideal fluid?",
+    "question": "An engine with a mechanical efficiency of 80% delivers 40 kW brake power. What is its indicated power?",
     "options": [
-      "P/ρg + V²/2g + z = constant",
-      "P + ρV = constant",
-      "PV = constant",
-      "P/ρ + V = constant"
+      "50 kW",
+      "32 kW",
+      "40 kW",
+      "80 kW"
     ],
     "answer": 0,
-    "explanation": "Bernoulli's equation states that pressure head, velocity head and elevation head have a constant sum along a streamline for ideal steady flow."
+    "explanation": "Option 1 is marked correct in the PDF."
   },
   {
     "id": 19,
-    "question": "For laminar flow through a circular pipe, the Reynolds number is generally:",
-    "options": ["Less than 2000", "Between 2000 and 4000", "Greater than 4000", "Always equal to 4000"],
+    "question": "A block of weight 190 N is pulled along a horizontal plane. The yield pressure of the contact asperities is 380 MPa, and the shear strength of the junctions is 190 MPa. Calculate the coefficient of static friction (μ).",
+    "options": [
+      "μ = 0.50",
+      "μ = 0.70",
+      "μ = 0.80",
+      "μ = 0.60"
+    ],
     "answer": 0,
-    "explanation": "For pipe flow, Reynolds number below approximately 2000 indicates laminar flow."
+    "explanation": "Option 1 is marked correct in the PDF."
   },
   {
     "id": 20,
-    "question": "In a four-stroke petrol engine, the ignition of the compressed air-fuel mixture is initiated by:",
-    "options": ["Fuel injector", "Spark plug", "Carburettor", "Exhaust valve"],
-    "answer": 1,
-    "explanation": "A spark plug produces an electric spark to ignite the compressed air-fuel mixture in a spark-ignition engine."
+    "question": "What is the main function of a flywheel in a single-cylinder 4-stroke engine?",
+    "options": [
+      "To regulate speed fluctuations",
+      "To increase fuel efficiency",
+      "To reduce noise",
+      "To increase engine weight"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
   },
   {
     "id": 21,
-    "question": "Which type of welding uses a flux-coated consumable electrode?",
-    "options": ["Gas welding", "Submerged arc welding", "Shielded metal arc welding", "Resistance welding"],
-    "answer": 2,
-    "explanation": "Shielded metal arc welding (SMAW) uses a flux-coated consumable electrode."
+    "question": "Which of the following advantages of an air-cooling system is incorrect?",
+    "options": [
+      "The installation of air-cooled engines is easier.",
+      "The weight of the air-cooled engine is more than that of water-cooled engine.",
+      "No danger of coolant leakage.",
+      "The engine is not subject to freezing troubles etc., usually encountered in case of water-cooled engines."
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
   },
   {
     "id": 22,
-    "question": "The main function of a flywheel in an engine is to:",
+    "question": "If the friction power of an engine increases while the indicated power remains constant, what happens to the brake power?",
     "options": [
-      "Increase the maximum speed",
-      "Reduce fluctuations in speed",
-      "Control fuel supply",
-      "Increase cylinder pressure"
+      "Brake power decreases",
+      "Brake power increases",
+      "Brake power remains unchanged",
+      "Brake power become zero"
     ],
-    "answer": 1,
-    "explanation": "A flywheel stores rotational energy and reduces fluctuations in engine speed during a cycle."
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
   },
   {
     "id": 23,
-    "question": "The coefficient of performance (COP) of a refrigerator is defined as:",
+    "question": "Which of the following statements is an advantage of disk grinders?",
     "options": [
-      "Work input / Refrigerating effect",
-      "Refrigerating effect / Work input",
-      "Heat rejected / Work input",
-      "Work input / Heat rejected"
+      "Ability to grind effectively complex internal profiles",
+      "Good flatness as well as parallelism with high production rates",
+      "Minimal heat generation when compared to other grinders",
+      "High material removal rate from irregular surfaces"
     ],
     "answer": 1,
-    "explanation": "COP of a refrigerator = Refrigerating effect (heat removed from the cold space) / Work input."
+    "explanation": "Option 2 is marked correct in the PDF."
   },
   {
     "id": 24,
-    "question": "In a tensile test, Young's modulus is the ratio of:",
+    "question": "How much power must be supplied to a pump delivering 0.25 m³/s of water through a 30-meter head if its efficiency is 72%?",
     "options": [
-      "Shear stress to shear strain",
-      "Longitudinal stress to longitudinal strain within the elastic limit",
-      "Bulk stress to volume strain",
-      "Breaking stress to percentage elongation"
+      "73.6 kW",
+      "89.5 kW",
+      "102.1 kW",
+      "120.5 kW"
     ],
-    "answer": 1,
-    "explanation": "Young's modulus E = longitudinal stress / longitudinal strain within the proportional or elastic range."
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
   },
   {
     "id": 25,
-    "question": "Which angle of a single-point cutting tool helps the chip flow away from the cutting edge?",
-    "options": ["Clearance angle", "Rake angle", "Approach angle", "Relief angle"],
+    "question": "What is the value of the pressure ratio per stage for a centrifugal air compressor?",
+    "options": [
+      "About 3 to 4.5",
+      "About 1 to 2",
+      "About 4 to 6",
+      "About 6 to 8"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 26,
+    "question": "For a cylindrical boiler (thin pressure vessel), the ratio of longitudinal stress to circumferential stress will be:",
+    "options": [
+      "1",
+      "1/2",
+      "2",
+      "1/4"
+    ],
     "answer": 1,
-    "explanation": "The rake angle influences chip flow, cutting forces and cutting action."
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 27,
+    "question": "What component increases the velocity of air in a centrifugal compressor?",
+    "options": [
+      "Diffuser",
+      "Volute",
+      "Impeller",
+      "Casing"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 28,
+    "question": "In a heat balance sheet of an engine, the primary source of heat input is:",
+    "options": [
+      "Heat carried by cooling water",
+      "Heat equivalent of fuel consumed",
+      "Heat carried by exhaust gases",
+      "Mechanical power output"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 29,
+    "question": "Indicated power (IP) in an internal combustion engine is given by? where: m_dot_a = mass flow rate of air (kg/s), net work = work per kg of air (kJ/kg)",
+    "options": [
+      "IP = m_dot_a × net work",
+      "IP = m_dot_a / net work",
+      "IP = p_im × engine displacement",
+      "IP = net work / (-m_dot_a)"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 30,
+    "question": "The correct relationship for hoop stress in a thin cylindrical vessel is (P = Internal Pressure, D = Diameter of vessel and t = thickness of vessel):",
+    "options": [
+      "PD/4t",
+      "PD/2t",
+      "PD/3t",
+      "PD/t"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 31,
+    "question": "What is the flow of water through a cross-flow turbine?",
+    "options": [
+      "Radial inward flow only",
+      "Axial flow only",
+      "Water passes through runner twice",
+      "Tangential flow only"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 32,
+    "question": "In an old pivot bearing, the reason for non-uniform wear is:",
+    "options": [
+      "Pressure decreases over time",
+      "Shaft material hardens",
+      "Rubbing velocity varies with radius",
+      "Bearing radius decreases"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 33,
+    "question": "Determine the hoop stress developed in a thin-walled cylindrical shell with an internal diameter of 1 meter and wall thickness of 10 mm under 2 MPa internal pressure.",
+    "options": [
+      "50 MPa",
+      "100 MPa",
+      "200 MPa",
+      "20 MPa"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 34,
+    "question": "What is the ideal head range for operating a Francis turbine?",
+    "options": [
+      "Low heads",
+      "Medium heads",
+      "Very low heads",
+      "High heads"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 35,
+    "question": "Nozzle control governing divides steam nozzles into:",
+    "options": [
+      "One group",
+      "Four groups",
+      "Multiple groups",
+      "Two pairs"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 36,
+    "question": "Which of the following best describes the critical pressure of steam, and its significance in thermodynamic systems?",
+    "options": [
+      "It is the pressure above which water cannot exist as a liquid regardless of temperature, approximately 22.12 MPa.",
+      "It is the maximum pressure at which steam can exist without condensing, typically around 101.3 kPa.",
+      "It is the minimum pressure required for steam to exist at 0°C, approximately 0.61 kPa.",
+      "It is the pressure at which the specific enthalpy of steam reaches its maximum value, around 10 MPa."
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 37,
+    "question": "What is the key operational parameter adjusted by a superheater in a boiler system?",
+    "options": [
+      "Boiler water level",
+      "Steam pressure",
+      "Feedwater flow",
+      "Steam temperature"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
+  },
+  {
+    "id": 38,
+    "question": "The function of an air preheater is to:",
+    "options": [
+      "Cool the flue gases before release",
+      "Increase the temperature of air before it enters the furnace",
+      "Increase the temperature of feed water",
+      "Reduce boiler drum pressure"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 39,
+    "question": "Which is the correct formula for brake power (BP)?",
+    "options": [
+      "BP = 2πNT",
+      "BP = πNT/2",
+      "BP = NT/2πt",
+      "BP = 2π/NT"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 40,
+    "question": "The module of a spur gear is",
+    "options": [
+      "the number of teeth per inch of pitch diameter",
+      "the pitch diameter divided by the number of teeth",
+      "the ratio of addendum to dedendum",
+      "the width of gear tooth"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 41,
+    "question": "A special property of abrasive materials that indicates their ability to fracture and expose a new sharp edge is called:",
+    "options": [
+      "Toughness",
+      "Wear resistance",
+      "Friability",
+      "Hardness"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 42,
+    "question": "During a polytropic process in a closed system, which quantities must be evaluated to apply the first law accurately?",
+    "options": [
+      "Heat transfer work done and internal energy change",
+      "Pressure volume and temperature only",
+      "Enthalpy change and flow work only",
+      "Entropy change and irreversibility only"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 43,
+    "question": "In a horizontal pipeline, an orifice meter is installed, and the mercury manometer shows a difference (h) of 10 cm. If the fluid is water and the mercury-water density ratio (ρ_m / ρ_w) is 13.6, what is the pressure drop across the orifice? (Take density of water (ρ_w) as 1000 kg/m³)",
+    "options": [
+      "12360.6 Pa",
+      "136 Pa",
+      "1.36 kPa",
+      "10.6 kPa"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 44,
+    "question": "Heat is a form of energy in transition and as a result can only be identified ........",
+    "options": [
+      "can only be identified at the system boundary.",
+      "can only be identified in the system in steady state.",
+      "can only be identified outside the system boundary.",
+      "can be identified outside the boundary or inside the system."
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 45,
+    "question": "The ratio of the speed of the driving shaft to the speed of the driven shaft is called",
+    "options": [
+      "speed ratio",
+      "torque ratio",
+      "train value",
+      "gear ratio"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
+  },
+  {
+    "id": 46,
+    "question": "The primary reason for using metal patterns instead of wooden patterns is:",
+    "options": [
+      "They are cheaper",
+      "They are lighter",
+      "They have longer life",
+      "They are easy to fabricate"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 47,
+    "question": "Which of the following is a reversible process in the Carnot cycle?",
+    "options": [
+      "Irreversible heating",
+      "Isothermal expansion",
+      "Irreversible cooling",
+      "Irreversible compression"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 48,
+    "question": "Which gating system element is designed to prevent the entry of slag and other impurities into the mold cavity?",
+    "options": [
+      "Skim bob",
+      "Riser",
+      "Sprue",
+      "Runner"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 49,
+    "question": "A block is pulled on a rough horizontal surface and just starts to move when the applied force reaches 300 N. What is the limiting friction force?",
+    "options": [
+      "Three hundred newton opposing the applied force",
+      "Less than three hundred newton opposing motion",
+      "Greater than three hundred newton opposing motion",
+      "Zero newton since motion has not started"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 50,
+    "question": "Which of the following statements is correct about Non-Newtonian fluids?",
+    "options": [
+      "The shear stress is zero for all velocity gradients.",
+      "The shear stress is present and is always linearly proportional to velocity gradient.",
+      "The shear stress is present and is not always linearly proportional to velocity gradient.",
+      "The shear stress is present and the velocity gradient is zero for all deformations."
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 51,
+    "question": "The gradual converging-diverging cross-sectional area of a typical Venturi meter results in:",
+    "options": [
+      "Flow separation only",
+      "Swirling only",
+      "Prevention of flow separation only",
+      "Prevention of both flow separation and swirling"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 52,
+    "question": "The point of contraflexure is also known as the point where:",
+    "options": [
+      "the bending moment is the maximum",
+      "the shear force is the maximum",
+      "the curvature changes from sagging to hogging",
+      "the deflection is zero"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 53,
+    "question": "Which of the following feed pump types is best suited for small-capacity boilers?",
+    "options": [
+      "Rotary pump",
+      "Centrifugal pump",
+      "Reciprocating pump",
+      "Screw pump"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 54,
+    "question": "Calculate the compression ratio for an Otto-cycle engine with a clearance volume of 0.05 m³ and a swept volume of 0.45 m³.",
+    "options": [
+      "8.0",
+      "10.0",
+      "12.0",
+      "9.0"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 55,
+    "question": "The formula for calculating longitudinal stress (σ_l) in terms of pressure (p), diameter (d) and thickness (t):",
+    "options": [
+      "pd/2t",
+      "pd/4t",
+      "pd/8t",
+      "pd/t"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 56,
+    "question": "What does the \"overall efficiency\" of a centrifugal pump represent?",
+    "options": [
+      "Ratio of hydraulic power to power delivered to the impeller",
+      "Ratio of useful output power to power input to the pump shaft",
+      "Ratio of mechanical power loss to total power input",
+      "Ratio of theoretical head to manometric head"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 57,
+    "question": "A flat collar bearing supports a load of 10 kN. Inner radius = 50 mm, outer radius = 100 mm. Find frictional torque (uniform wear, μ = 0.05).",
+    "options": [
+      "32.5 Nm",
+      "30.6 Nm",
+      "37.5 Nm",
+      "38.5 Nm"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 58,
+    "question": "During a constant pressure phase change process, which thermodynamic relation is most appropriate?",
+    "options": [
+      "Heat added equals change in enthalpy of system",
+      "Heat added equals change in internal energy only",
+      "Heat added equals work done by system only",
+      "Heat added equals pressure multiplied by temperature"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 59,
+    "question": "In a typical radial-type drilling machine, what is the primary use of the radial arm?",
+    "options": [
+      "Rotate the given workpiece while drilling",
+      "Raising, lowering, and positioning the spindle head over the large workpieces",
+      "Hold and store multiple drill bits for different hole sizes",
+      "Increase spindle speed range"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 60,
+    "question": "Which of the following components are classified as boiler mountings? 1. Fusible plug, 2. Blow-off cock, 3. Steam trap, 4. Feed check valve. Select the correct answer using the code given below:",
+    "options": [
+      "1, 2 and 3",
+      "2, 3 and 4",
+      "1, 2 and 4",
+      "1, 3 and 4"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
+  },
+  {
+    "id": 61,
+    "question": "Which type of fluid pressure can a pitot tube measure?",
+    "options": [
+      "Total pressure of fluid",
+      "Atmospheric pressure",
+      "Gauge pressure",
+      "Pressure difference"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 62,
+    "question": "A cylinder of 15 mm thickness is subjected to a pressure of 1.5 N/mm². If the ultimate tensile stress in the material is 300 N/mm², factor of safety is 3.0, and joint efficiency is 80%, then the diameter of the cylinder is:",
+    "options": [
+      "800 mm",
+      "1000 mm",
+      "1200 mm",
+      "1600 mm"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 63,
+    "question": "When steam is heated after it has become dry and saturated, it is called:",
+    "options": [
+      "Wet steam",
+      "Superheated steam",
+      "Saturated steam",
+      "Compressed steam"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 64,
+    "question": "Which of the following is the correct combination of mould and pattern type for the investment casting process?",
+    "options": [
+      "Expendable mould and permanent pattern",
+      "Permanent mould and expendable pattern",
+      "Permanent mould and permanent pattern",
+      "Expendable mould and expendable pattern"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
+  },
+  {
+    "id": 65,
+    "question": "For a boiler operating under steady-flow conditions and analyzed using the steady-flow energy equation, which of the following assumptions is generally valid?",
+    "options": [
+      "Changes in kinetic and potential energy of the working fluid are negligible",
+      "Mass flow rate inside the boiler varies with time",
+      "Enthalpy at the inlet equals enthalpy at the exit",
+      "Pressure is uniform everywhere inside the boiler and does not change"
+    ],
+    "answer": 0,
+    "explanation": "Option 1 is marked correct in the PDF."
+  },
+  {
+    "id": 66,
+    "question": "Calculate the coefficient of friction for a cone clutch transmitting 200 Nm torque when the axial load is 800 N, mean radius is 0.125 m, and cone angle is 14°. Take (sin14° = 0.24)",
+    "options": [
+      "0.28",
+      "0.42",
+      "0.19",
+      "0.48"
+    ],
+    "answer": 3,
+    "explanation": "Option 4 is marked correct in the PDF."
+  },
+  {
+    "id": 67,
+    "question": "If 2 kg of an ideal gas (Cv = 0.718 kJ/kg-K) is heated in a rigid vessel from 300 K to 350 K, what is the heat transferred to the gas?",
+    "options": [
+      "287.2 kJ",
+      "71.8 kJ",
+      "143.6 kJ",
+      "35.9 kJ"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 68,
+    "question": "Calculate the indicated specific fuel consumption of an engine with a fuel consumption of 0.2 kg/hr and an indicated power of 2 kW.",
+    "options": [
+      "0.2 kg/kWh",
+      "0.1 kg/kWh",
+      "0.8 kg/kWh",
+      "0.4 kg/kWh"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
+  },
+  {
+    "id": 69,
+    "question": "The manometric head of a centrifugal pump is defined as:",
+    "options": [
+      "The difference between suction head and delivery head",
+      "The energy imparted to the liquid by the impeller per unit weight of liquid",
+      "The total head imparted to the liquid by the pump, measured between suction and delivery points",
+      "The velocity head at suction"
+    ],
+    "answer": 2,
+    "explanation": "Option 3 is marked correct in the PDF."
+  },
+  {
+    "id": 70,
+    "question": "A closed system undergoes an expansion process where the initial internal energy is 400 kJ. During the process, 200 kJ of heat is added, and 150 kJ of work is done by the system. What is the final internal energy?",
+    "options": [
+      "350 kJ",
+      "450 kJ",
+      "500 kJ",
+      "600 kJ"
+    ],
+    "answer": 1,
+    "explanation": "Option 2 is marked correct in the PDF."
   }
 ]
-  
-  
+
 }
