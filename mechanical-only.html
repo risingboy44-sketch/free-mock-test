@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mechanical Engineering Mock Test</title>
+<title>Mechanical Only Mock Test</title>
 <style>
 :root{--blue:#174a8b;--blue2:#2367b1;--light:#eef4fb;--green:#238447;--red:#c53b3b;--orange:#d58a18;--ink:#202936;--muted:#667085;--line:#d7dee8}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f5f8;color:var(--ink)}
@@ -43,17 +43,17 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 </style>
 </head>
 <body>
-<header><div><h1>Mechanical Engineering Mock Test</h1><small>Computer Based Test • Practice Mode</small></div><div class="timer" id="timer">90:00</div></header>
+<header><div><h1>Mechanical Only Mock Test</h1><small>Computer Based Test • Practice Mode</small></div><div class="timer" id="timer">40:00</div></header>
 
 <section id="startScreen">
-<h2>Mechanical Engineering Mock Test</h2>
+<h2>Mechanical Only Mock Test</h2>
 <div class="startinfo">
 <p><b>Total Questions:</b> 50</p>
 <p><b>Duration:</b> 40 minutes</p>
 <p><b>Correct Answer:</b> +1 mark</p>
 <p><b>Incorrect Answer:</b> −0.33 mark</p>
 <p><b>Unattempted:</b> 0 mark</p>
-<p>Questions are selected randomly from your Mechanical Engineering question bank. The test starts only when the bank contains at least 50 valid questions.</p>
+<p>Questions are selected randomly from your Mechanical question bank. The test starts only when the bank contains at least 50 valid questions.</p>
 </div>
 <p id="loadStatus" class="notice">Loading exam configuration and question bank…</p>
 <button class="primary" id="startBtn" disabled>Start Test</button>
@@ -68,7 +68,7 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 </div>
 <div class="layout">
 <section class="panel">
-<div class="panelhead"><span>Mechanical Engineering</span><span id="qNumber">Question 1 of 100</span></div>
+<div class="panelhead"><span>Mechanical Only</span><span id="qNumber">Question 1 of 100</span></div>
 <div class="questionarea">
 <div class="qmeta" id="qMeta">Question No. 1</div>
 <div class="qtext" id="questionText"></div>
@@ -136,7 +136,7 @@ async function loadBank(){
   const bank=await br.json(); const raw=Array.isArray(bank)?bank:bank.questions;
   if(!Array.isArray(raw)) throw new Error("Mechanical bank must contain a questions array.");
   const clean=raw.filter(validQuestion);
-  if(clean.length<100) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
+  if(clean.length<50) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
   questions=shuffle(clean).slice(0,100).map((q,i)=>({...q,sourceId:q.id??i+1}));
   answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
   status.textContent="Ready. "+clean.length+" valid mechanical questions found. 50 will be selected randomly.";
