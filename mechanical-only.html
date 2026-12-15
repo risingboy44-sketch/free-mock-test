@@ -165,7 +165,7 @@ function submitTest(auto=false){if(submitted)return;const unanswered=answers.fil
 }
 function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidden");if(!box.dataset.loaded){box.innerHTML=questions.map((q,i)=>{const chosen=answers[i]===null?"Not attempted":String.fromCharCode(65+answers[i])+". "+q.options[answers[i]];const correct=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];const cleanExplanation=q.explanation?String(q.explanation).replace(/Option\s*\d+\s+is\s+marked\s+correct\s+in\s+the\s+PDF\.?/gi,"").trim():"";const explanation=cleanExplanation?`<p>${formatText(cleanExplanation)}</p>`:"";return `<div class="reviewitem"><b>Q${i+1}. ${formatText(q.question)}</b><p>Your answer: <span class="${answers[i]===q.answer?"correcttxt":"wrongtxt"}">${formatText(chosen)}</span></p><p>Correct answer: <span class="correcttxt">${formatText(correct)}</span></p>${explanation}</div>`;}).join("");box.dataset.loaded="1";}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function formatText(value){return escapeHtml(value).replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");}
+function formatText(value){return escapeHtml(value).replace(/m_dot_a/g,"m&#775;<sub>a</sub>").replace(/m_dot/g,"m&#775;").replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");}
 $("startBtn").addEventListener("click",startTest);
 $("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();});
 $("prevBtn").addEventListener("click",()=>showQuestion(current-1));
