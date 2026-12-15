@@ -120,11 +120,40 @@ sub{font-size:.75em;vertical-align:sub;line-height:0}
 const CONFIG_URL = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/exams/mechanical-only.json";
 const BANK_BASE = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/question-banks/";
 const TOTAL = 50, DURATION_SECONDS = 40 * 60, CORRECT_MARK = 1, NEGATIVE_MARK = 0.33;
-let questions=[], current=0, answers=[], visited=[], marked=[], remaining=DURATION_SECONDS, timerHandle=null, submitted=false;
+let questions=[], bankQuestions=[], current=0, answers=[], visited=[], marked=[], remaining=DURATION_SECONDS, timerHandle=null, submitted=false;
 
 const $ = id => document.getElementById(id);
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function validQuestion(q){return q && typeof q.question==="string" && Array.isArray(q.options) && q.options.length===4 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<=3;}
+const STORAGE_KEY = "mechanicalOnlyCBT_v1";
+let testStarted = false;
+function saveProgress(){
+ if(!testStarted || submitted) return;
+ try{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+   questions, current, answers, visited, marked, remaining,
+   savedAt: Date.now(), submitted:false
+  }));
+ }catch(e){}
+}
+function loadProgress(){
+ try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");}catch(e){return null;}
+}
+function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
+function restoreProgress(state){
+ questions=state.questions; current=Math.max(0,Math.min(TOTAL-1,state.current||0));
+ answers=Array.isArray(state.answers)&&state.answers.length===TOTAL?state.answers:Array(TOTAL).fill(null);
+ visited=Array.isArray(state.visited)&&state.visited.length===TOTAL?state.visited:Array(TOTAL).fill(false);
+ marked=Array.isArray(state.marked)&&state.marked.length===TOTAL?state.marked:Array(TOTAL).fill(false);
+ const elapsed=Math.max(0,Math.floor((Date.now()-(state.savedAt||Date.now()))/1000));
+ remaining=Math.max(0,(Number(state.remaining)||0)-elapsed);
+ testStarted=true;
+ $("startScreen").classList.add("hidden"); $("testScreen").classList.remove("hidden");
+ renderPalette(); showQuestion(current); updateCounts(); updateTimer();
+ if(remaining<=0){submitTest(true);return;}
+ startTimer();
+}
+
 async function loadBank(){
  const status=$("loadStatus");
  try{
@@ -138,25 +167,37 @@ async function loadBank(){
   if(!Array.isArray(raw)) throw new Error("Mechanical bank must contain a questions array.");
   const clean=raw.filter(validQuestion);
   if(clean.length<50) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
-  questions=shuffle(clean).slice(0,100).map((q,i)=>({...q,sourceId:q.id??i+1}));
-  answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
-  status.textContent="";
+  bankQuestions=clean.map((q,i)=>({...q,sourceId:q.id??i+1}));
+  const saved=loadProgress();
+  if(saved && Array.isArray(saved.questions) && saved.questions.length===TOTAL && !saved.submitted){
+   status.textContent="A previous test attempt was found. You can resume where you left off.";
+   $("startBtn").textContent="Start New Test";
+   const resumeBtn=document.createElement("button");
+   resumeBtn.type="button";resumeBtn.className="primary";resumeBtn.style.marginLeft="8px";
+   resumeBtn.textContent="Resume Test";
+   resumeBtn.addEventListener("click",()=>restoreProgress(saved));
+   $("startBtn").after(resumeBtn);
+  }else{
+   questions=shuffle(clean).slice(0,TOTAL).map((q,i)=>({...q,sourceId:q.id??i+1}));
+   answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
+   status.textContent="";
+  }
   $("startBtn").disabled=false;
  }catch(e){status.textContent="Loading error: "+e.message+" Check the JSON file paths and bank format.";status.style.color="#b42318";}
 }
-function startTest(){ $("startScreen").classList.add("hidden");$("testScreen").classList.remove("hidden");renderPalette();showQuestion(0);updateCounts();startTimer();}
-function showQuestion(i){current=i;visited[i]=true;const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").innerHTML=formatText(q.question);
+function startTest(){clearProgress();questions=shuffle(bankQuestions).slice(0,TOTAL);current=0;answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);remaining=DURATION_SECONDS;submitted=false;testStarted=true;$("startScreen").classList.add("hidden");$("testScreen").classList.remove("hidden");renderPalette();showQuestion(0);updateCounts();saveProgress();startTimer();}
+function showQuestion(i){current=i;visited[i]=true;saveProgress();const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").innerHTML=formatText(q.question);
  const box=$("options");box.innerHTML="";
- q.options.forEach((opt,k)=>{const label=document.createElement("label");label.className="option"+(answers[i]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[i]===k;radio.addEventListener("change",()=>{answers[current]=k;renderOptions();updateCounts();renderPalette();});const text=document.createElement("span");text.innerHTML=`${String.fromCharCode(65+k)}. ${formatText(opt)}`;label.append(radio,text);box.append(label);});
+ q.options.forEach((opt,k)=>{const label=document.createElement("label");label.className="option"+(answers[i]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[i]===k;radio.addEventListener("change",()=>{answers[current]=k;renderOptions();updateCounts();renderPalette();saveProgress();});const text=document.createElement("span");text.innerHTML=`${String.fromCharCode(65+k)}. ${formatText(opt)}`;label.append(radio,text);box.append(label);});
  $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===TOTAL-1;renderPalette();updateCounts();}
 function renderOptions(){const labels=$("options").querySelectorAll(".option");labels.forEach((el,k)=>{el.classList.toggle("selected",answers[current]===k);el.querySelector("input").checked=answers[current]===k;});}
 function statusOf(i){if(marked[i])return "review";if(answers[i]!==null)return "answered";if(visited[i])return "notanswered";return "notvisited";}
 function renderPalette(){const p=$("palette");p.innerHTML="";for(let i=0;i<TOTAL;i++){const b=document.createElement("button");b.className="pbtn "+statusOf(i)+(i===current?" current":"");b.textContent=i+1;b.addEventListener("click",()=>showQuestion(i));p.append(b);}}
 function updateCounts(){let a=0,n=0,r=0,v=0;for(let i=0;i<TOTAL;i++){if(answers[i]!==null)a++;if(visited[i]&&answers[i]===null&&!marked[i])n++;if(marked[i])r++;if(!visited[i])v++;}$("answeredCount").textContent=a;$("notAnsweredCount").textContent=n;$("reviewCount").textContent=r;$("notVisitedCount").textContent=v;}
-function moveNext(){if(current<TOTAL-1)showQuestion(current+1);}
-function startTimer(){updateTimer();timerHandle=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timerHandle);submitTest(true);}},1000);}
+function moveNext(){if(current<TOTAL-1)showQuestion(current+1);saveProgress();}
+function startTimer(){updateTimer();timerHandle=setInterval(()=>{remaining--;updateTimer();saveProgress();if(remaining<=0){clearInterval(timerHandle);submitTest(true);}},1000);}
 function updateTimer(){const m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");if(remaining<=300)$("timer").style.background="#9f2525";}
-function submitTest(auto=false){if(submitted)return;const unanswered=answers.filter(a=>a===null).length;if(!auto&&!confirm(`Submit your test? ${unanswered} question(s) are unanswered.`))return;submitted=true;clearInterval(timerHandle);
+function submitTest(auto=false){if(submitted)return;const unanswered=answers.filter(a=>a===null).length;if(!auto&&!confirm(`Submit your test? ${unanswered} question(s) are unanswered.`))return;submitted=true;testStarted=false;clearProgress();clearInterval(timerHandle);
  let correct=0,wrong=0,unattempted=0;questions.forEach((q,i)=>{if(answers[i]===null)unattempted++;else if(answers[i]===q.answer)correct++;else wrong++;});
  const score=correct*CORRECT_MARK-wrong*NEGATIVE_MARK;const attempted=correct+wrong;const accuracy=attempted?correct/attempted*100:0;
  $("testScreen").classList.add("hidden");$("resultScreen").classList.remove("hidden");$("resultMessage").textContent=auto?"Time is over. Your test has been submitted.":"Your test has been submitted.";
@@ -167,13 +208,14 @@ function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidde
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function formatText(value){return escapeHtml(value).replace(/m_dot_a/g,"m&#775;<sub>a</sub>").replace(/m_dot/g,"m&#775;").replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");}
 $("startBtn").addEventListener("click",startTest);
-$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();});
+$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();saveProgress();});
 $("prevBtn").addEventListener("click",()=>showQuestion(current-1));
 $("nextBtn").addEventListener("click",moveNext);
-$("saveBtn").addEventListener("click",()=>{marked[current]=false;moveNext();updateCounts();renderPalette();});
-$("reviewBtn").addEventListener("click",()=>{marked[current]=true;moveNext();updateCounts();renderPalette();});
+$("saveBtn").addEventListener("click",()=>{marked[current]=false;moveNext();updateCounts();renderPalette();saveProgress();});
+$("reviewBtn").addEventListener("click",()=>{marked[current]=true;moveNext();updateCounts();renderPalette();saveProgress();});
 $("submitBtn").addEventListener("click",()=>submitTest(false));
 $("reviewAnswersBtn").addEventListener("click",reviewAnswers);
+window.addEventListener("beforeunload",saveProgress);
 loadBank();
 </script>
 </body>
