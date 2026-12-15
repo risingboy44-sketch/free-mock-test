@@ -1,9 +1,5 @@
 
-{
-  "subject": "Mechanical Engineering",
-  "questions": 
-  
-  [
+[
   {
     "id": 1,
     "question": "In the marking system \"A46H6V\" for a typical grinding wheel, what does the number 46 represent?",
@@ -14,7 +10,7 @@
       "Grinding Wheel diameter in mm"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 2,
@@ -26,7 +22,7 @@
       "Bench drilling machine"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 3,
@@ -38,7 +34,7 @@
       "Decrease by 2 times"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 4,
@@ -50,7 +46,7 @@
       "Becomes quadrupled"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 5,
@@ -62,7 +58,7 @@
       "h_fg / pv"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 6,
@@ -74,7 +70,7 @@
       "Internal energy"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 7,
@@ -86,7 +82,7 @@
       "Improved volumetric efficiency is obtained since cooling reduces work input effectively."
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 8,
@@ -98,7 +94,7 @@
       "Reduce air velocity"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 9,
@@ -110,7 +106,7 @@
       "Q = A2 × √(2gH / A1)"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 10,
@@ -122,7 +118,7 @@
       "Whole depth"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 11,
@@ -134,7 +130,7 @@
       "Angle of cone"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 12,
@@ -146,7 +142,7 @@
       "8"
     ],
     "answer": 2,
-    "explanation": "Option 3 (6 mm, from t = p·d / (2·σ_c) = 3 × 200 / (2 × 50) = 6 mm) is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 13,
@@ -158,7 +154,7 @@
       "Angle of repose is half the angle of friction."
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 14,
@@ -170,7 +166,7 @@
       "Cooling process"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 15,
@@ -182,7 +178,7 @@
       "0.25, Wet steam"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 16,
@@ -194,7 +190,7 @@
       "temperature of the surroundings"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 17,
@@ -206,7 +202,7 @@
       "Sum of internal stresses equals zero"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 18,
@@ -218,7 +214,7 @@
       "80 kW"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 19,
@@ -230,7 +226,7 @@
       "μ = 0.60"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 20,
@@ -242,7 +238,7 @@
       "To increase engine weight"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 21,
@@ -254,7 +250,7 @@
       "The engine is not subject to freezing troubles etc., usually encountered in case of water-cooled engines."
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 22,
@@ -266,7 +262,7 @@
       "Brake power become zero"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 23,
@@ -278,7 +274,7 @@
       "High material removal rate from irregular surfaces"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 24,
@@ -290,7 +286,7 @@
       "120.5 kW"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 25,
@@ -302,7 +298,7 @@
       "About 6 to 8"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 26,
@@ -314,7 +310,7 @@
       "1/4"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 27,
@@ -326,7 +322,7 @@
       "Casing"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 28,
@@ -338,7 +334,7 @@
       "Mechanical power output"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 29,
@@ -350,7 +346,7 @@
       "IP = net work / (-m_dot_a)"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 30,
@@ -362,7 +358,7 @@
       "PD/t"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 31,
@@ -374,7 +370,7 @@
       "Tangential flow only"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 32,
@@ -386,7 +382,7 @@
       "Bearing radius decreases"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 33,
@@ -398,7 +394,7 @@
       "20 MPa"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 34,
@@ -410,7 +406,7 @@
       "High heads"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 35,
@@ -422,7 +418,7 @@
       "Two pairs"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 36,
@@ -434,7 +430,7 @@
       "It is the pressure at which the specific enthalpy of steam reaches its maximum value, around 10 MPa."
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 37,
@@ -446,7 +442,7 @@
       "Steam temperature"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 38,
@@ -458,7 +454,7 @@
       "Reduce boiler drum pressure"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 39,
@@ -470,7 +466,7 @@
       "BP = 2π/NT"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 40,
@@ -482,7 +478,7 @@
       "the width of gear tooth"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 41,
@@ -494,7 +490,7 @@
       "Hardness"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 42,
@@ -506,7 +502,7 @@
       "Entropy change and irreversibility only"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 43,
@@ -518,7 +514,7 @@
       "10.6 kPa"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 44,
@@ -530,7 +526,7 @@
       "can be identified outside the boundary or inside the system."
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 45,
@@ -542,7 +538,7 @@
       "gear ratio"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 46,
@@ -554,7 +550,7 @@
       "They are easy to fabricate"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 47,
@@ -566,7 +562,7 @@
       "Irreversible compression"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 48,
@@ -578,7 +574,7 @@
       "Runner"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 49,
@@ -590,7 +586,7 @@
       "Zero newton since motion has not started"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 50,
@@ -602,7 +598,7 @@
       "The shear stress is present and the velocity gradient is zero for all deformations."
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 51,
@@ -614,7 +610,7 @@
       "Prevention of both flow separation and swirling"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 52,
@@ -626,7 +622,7 @@
       "the deflection is zero"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 53,
@@ -638,7 +634,7 @@
       "Screw pump"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 54,
@@ -650,7 +646,7 @@
       "9.0"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 55,
@@ -662,7 +658,7 @@
       "pd/t"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 56,
@@ -674,7 +670,7 @@
       "Ratio of theoretical head to manometric head"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 57,
@@ -686,7 +682,7 @@
       "38.5 Nm"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 58,
@@ -698,7 +694,7 @@
       "Heat added equals pressure multiplied by temperature"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 59,
@@ -710,7 +706,7 @@
       "Increase spindle speed range"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 60,
@@ -722,7 +718,7 @@
       "1, 3 and 4"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 61,
@@ -734,7 +730,7 @@
       "Pressure difference"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 62,
@@ -746,7 +742,7 @@
       "1600 mm"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 63,
@@ -758,7 +754,7 @@
       "Compressed steam"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 64,
@@ -770,7 +766,7 @@
       "Expendable mould and expendable pattern"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 65,
@@ -782,7 +778,7 @@
       "Pressure is uniform everywhere inside the boiler and does not change"
     ],
     "answer": 0,
-    "explanation": "Option 1 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 66,
@@ -794,7 +790,7 @@
       "0.48"
     ],
     "answer": 3,
-    "explanation": "Option 4 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 67,
@@ -806,7 +802,7 @@
       "35.9 kJ"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 68,
@@ -818,7 +814,7 @@
       "0.4 kg/kWh"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 69,
@@ -830,7 +826,7 @@
       "The velocity head at suction"
     ],
     "answer": 2,
-    "explanation": "Option 3 is marked correct in the PDF."
+    "explanation": ""
   },
   {
     "id": 70,
@@ -842,8 +838,7 @@
       "600 kJ"
     ],
     "answer": 1,
-    "explanation": "Option 2 is marked correct in the PDF."
+    "explanation": ""
   }
 ]
 
-}
