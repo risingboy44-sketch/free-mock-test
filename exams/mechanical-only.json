@@ -1,15 +1,15 @@
 
 {
   "exam": "Mechanical Engineering Mock Test",
-  "duration": 90,
-  "totalQuestions": 100,
+  "duration": 40,
+  "totalQuestions": 50,
   "marksPerCorrect": 1,
   "negativeMarking": 0.33,
   "subjects": [
     {
       "name": "Mechanical Engineering",
       "bank": "mechanical",
-      "count": 100
+      "count": 50
     }
   ]
 }
