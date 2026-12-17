@@ -132,8 +132,8 @@ window.MathJax = {
 </section>
 
 <script>
-const CONFIG_URL = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/exams/mechanical-only.json";
-const BANK_BASE = "https://raw.githubusercontent.com/risingboy44-sketch/free-mock-test/main/question-banks/";
+const CONFIG_URL = "https://cdn.jsdelivr.net/gh/risingboy44-sketch/free-mock-test@main/exams/mechanical-only.json";
+const BANK_BASE = "https://cdn.jsdelivr.net/gh/risingboy44-sketch/free-mock-test@main/question-banks/";
 const TOTAL = 50, DURATION_SECONDS = 40 * 60, CORRECT_MARK = 1, NEGATIVE_MARK = 0.33;
 let questions=[], bankQuestions=[], current=0, answers=[], visited=[], marked=[], remaining=DURATION_SECONDS, timerHandle=null, submitted=false;
 
@@ -169,36 +169,95 @@ function restoreProgress(state){
  startTimer();
 }
 
-async function loadBank(){
- const status=$("loadStatus");
+async function fetchWithTimeout(url, label, timeoutMs=15000){
+ const controller = new AbortController();
+ const timeout = setTimeout(()=>controller.abort(), timeoutMs);
  try{
-  const cr=await fetch(CONFIG_URL,{cache:"no-store"}); if(!cr.ok) throw new Error("Could not load mechanical-only.json ("+cr.status+").");
-  const config=await cr.json();
-  if(config.totalQuestions!==50 || config.duration!==40) throw new Error("Exam configuration must specify 50 questions and 40 minutes.");
-  const subject=(config.subjects||[]).find(s=>s.bank==="mechanical");
-  if(!subject) throw new Error('The config must contain a subject with bank: "mechanical".');
-  const br=await fetch(BANK_BASE+subject.bank+".json",{cache:"no-store"}); if(!br.ok) throw new Error("Could not load mechanical.json ("+br.status+").");
-  const bank=await br.json(); const raw=Array.isArray(bank)?bank:bank.questions;
-  if(!Array.isArray(raw)) throw new Error("Mechanical bank must contain a questions array.");
-  const clean=raw.filter(validQuestion);
-  if(clean.length<50) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
-  bankQuestions=clean.map((q,i)=>({...q,sourceId:q.id??i+1}));
-  const saved=loadProgress();
-  if(saved && Array.isArray(saved.questions) && saved.questions.length===TOTAL && !saved.submitted){
-   status.textContent="A previous test attempt was found. You can resume where you left off.";
-   $("startBtn").textContent="Start New Test";
+  const response = await fetch(url,{cache:"no-store",signal:controller.signal});
+  if(!response.ok) throw new Error(label+" returned HTTP "+response.status+".");
+  return response;
+ }catch(err){
+  if(err.name==="AbortError") throw new Error(label+" timed out after 15 seconds.");
+  throw new Error(label+" could not be reached. Check your internet connection. ("+err.message+")");
+ }finally{ clearTimeout(timeout); }
+}
+const BANK_CACHE_KEY = "mechanicalOnlyBankCache_v2";
+const CONFIG_CACHE_KEY = "mechanicalOnlyConfigCache_v2";
+function readJsonCache(key){
+ try{
+  const item=JSON.parse(localStorage.getItem(key)||"null");
+  return item && item.data ? item.data : null;
+ }catch(e){ return null; }
+}
+function writeJsonCache(key,data){
+ try{ localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data})); }catch(e){}
+}
+function prepareBankData(bank){
+ const raw=Array.isArray(bank)?bank:bank.questions;
+ if(!Array.isArray(raw)) throw new Error("Mechanical bank must contain a questions array.");
+ const clean=raw.filter(validQuestion);
+ if(clean.length<50) throw new Error("Mechanical bank has only "+clean.length+" valid questions. At least 50 are required.");
+ bankQuestions=clean.map((q,i)=>({...q,sourceId:q.id??i+1}));
+}
+function prepareStartScreen(){
+ const saved=loadProgress();
+ if(saved && Array.isArray(saved.questions) && saved.questions.length===TOTAL && !saved.submitted){
+  $("loadStatus").textContent="Ready. A previous attempt is available to resume.";
+  $("startBtn").textContent="Start New Test";
+  if(!$("resumeBtn")){
    const resumeBtn=document.createElement("button");
-   resumeBtn.type="button";resumeBtn.className="primary";resumeBtn.style.marginLeft="8px";
-   resumeBtn.textContent="Resume Test";
+   resumeBtn.id="resumeBtn"; resumeBtn.type="button"; resumeBtn.className="primary";
+   resumeBtn.style.marginLeft="8px"; resumeBtn.textContent="Resume Test";
    resumeBtn.addEventListener("click",()=>restoreProgress(saved));
    $("startBtn").after(resumeBtn);
-  }else{
-   questions=shuffle(clean).slice(0,TOTAL).map((q,i)=>({...q,sourceId:q.id??i+1}));
-   answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);
-   status.textContent="";
   }
-  $("startBtn").disabled=false;
- }catch(e){status.textContent="Loading error: "+e.message+" Check the JSON file paths and bank format.";status.style.color="#b42318";}
+ }else{
+  $("loadStatus").textContent="Ready to start.";
+  $("startBtn").textContent="Start Test";
+  $("resumeBtn")?.remove();
+ }
+ $("startBtn").disabled=false;
+}
+async function refreshBankInBackground(){
+ try{
+  const configResponse=await fetchWithTimeout(CONFIG_URL,"Exam configuration");
+  const config=await configResponse.json();
+  if(config.totalQuestions!==50 || config.duration!==40) throw new Error("Invalid exam configuration.");
+  const subject=(config.subjects||[]).find(s=>s.bank==="mechanical");
+  if(!subject) throw new Error('The config must contain bank: "mechanical".');
+  const bankResponse=await fetchWithTimeout(BANK_BASE+subject.bank+".json","Mechanical question bank");
+  const bank=await bankResponse.json();
+  prepareBankData(bank);
+  writeJsonCache(CONFIG_CACHE_KEY,config);
+  writeJsonCache(BANK_CACHE_KEY,bank);
+  prepareStartScreen();
+ }catch(e){
+  if(!bankQuestions.length){
+   $("loadStatus").textContent="Unable to load questions: "+e.message+" Check your connection and refresh.";
+   $("loadStatus").style.color="#b42318";
+   $("startBtn").disabled=true;
+  }else{
+   $("loadStatus").textContent="Using saved question bank. Update check will retry next time.";
+  }
+ }
+}
+async function loadBank(){
+ $("loadStatus").textContent="Preparing question bank…";
+ const cachedBank=readJsonCache(BANK_CACHE_KEY);
+ const cachedConfig=readJsonCache(CONFIG_CACHE_KEY);
+ if(cachedBank && cachedConfig){
+  try{
+   if(cachedConfig.totalQuestions===50 && cachedConfig.duration===40){
+    prepareBankData(cachedBank);
+    prepareStartScreen();
+    // Refresh in the background; cached questions remain usable immediately.
+    refreshBankInBackground();
+    return;
+   }
+  }catch(e){ /* Invalid cache: fetch a fresh copy below. */ }
+ }
+ $("loadStatus").textContent="First visit: downloading question bank…";
+ await refreshBankInBackground();
 }
 function startTest(){clearProgress();questions=shuffle(bankQuestions).slice(0,TOTAL);current=0;answers=Array(TOTAL).fill(null);visited=Array(TOTAL).fill(false);marked=Array(TOTAL).fill(false);remaining=DURATION_SECONDS;submitted=false;testStarted=true;$("startScreen").classList.add("hidden");$("testScreen").classList.remove("hidden");renderPalette();showQuestion(0);updateCounts();saveProgress();startTimer();}
 function showQuestion(i){current=i;visited[i]=true;saveProgress();const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").innerHTML=formatText(q.question);
@@ -236,16 +295,6 @@ async function typesetMath(element){
   await MathJax.typesetPromise([element]);
  }catch(error){console.warn("Math rendering failed:",error);}
 }
+
 $("startBtn").addEventListener("click",startTest);
-$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();saveProgress();});
-$("prevBtn").addEventListener("click",()=>showQuestion(current-1));
-$("nextBtn").addEventListener("click",moveNext);
-$("saveBtn").addEventListener("click",()=>{marked[current]=false;moveNext();updateCounts();renderPalette();saveProgress();});
-$("reviewBtn").addEventListener("click",()=>{marked[current]=true;moveNext();updateCounts();renderPalette();saveProgress();});
-$("submitBtn").addEventListener("click",()=>submitTest(false));
-$("reviewAnswersBtn").addEventListener("click",reviewAnswers);
-window.addEventListener("beforeunload",saveProgress);
-loadBank();
-</script>
-</body>
-</html>
+$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();s
