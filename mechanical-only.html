@@ -296,4 +296,36 @@ function loadMathJaxOnDemand(){
  };
  mathJaxLoadPromise = new Promise((resolve, reject)=>{
   const script = document.createElement("script");
-  script.src = "https://cdn.jsdelivr.net
+  script.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
+  script.async = true;
+  script.onload = ()=>resolve();
+  script.onerror = ()=>{ mathJaxLoadPromise=null; reject(new Error("MathJax could not be downloaded.")); };
+  document.head.appendChild(script);
+ });
+ return mathJaxLoadPromise;
+}
+async function typesetMath(element){
+ if(!element || !hasMathMarkup(element)) return;
+ try{
+  await loadMathJaxOnDemand();
+  await MathJax.startup.promise;
+  if(MathJax.typesetClear) MathJax.typesetClear([element]);
+  await MathJax.typesetPromise([element]);
+ }catch(error){
+  console.warn("Math rendering failed:",error);
+ }
+}
+
+$("startBtn").addEventListener("click",startTest);
+$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();saveProgress();});
+$("prevBtn").addEventListener("click",()=>showQuestion(current-1));
+$("nextBtn").addEventListener("click",moveNext);
+$("saveBtn").addEventListener("click",()=>{marked[current]=false;moveNext();updateCounts();renderPalette();saveProgress();});
+$("reviewBtn").addEventListener("click",()=>{marked[current]=true;moveNext();updateCounts();renderPalette();saveProgress();});
+$("submitBtn").addEventListener("click",()=>submitTest(false));
+$("reviewAnswersBtn").addEventListener("click",reviewAnswers);
+window.addEventListener("beforeunload",saveProgress);
+loadBank();
+</script>
+</body>
+</html>
