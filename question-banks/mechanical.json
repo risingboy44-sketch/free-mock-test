@@ -96,18 +96,19 @@
     "answer": 2,
     "explanation": ""
   },
-  {
-    "id": 9,
-    "question": "Which equation represents the discharge (Q) measured by a Venturi meter for an ideal fluid?",
-    "options": [
-      "Q = (A1 × A2 × √(2gH)) / (A1 + A2)",
-      "Q = (A1 × A2 × √(2gH)) / √(A1² − A2²)",
-      "Q = (A1 × A2 × √(2gH)) / (A1 − A2)",
-      "Q = A2 × √(2gH / A1)"
-    ],
-    "answer": 1,
-    "explanation": ""
-  },
+   
+{
+  "id": 9,
+  "question": "Which equation represents the discharge (Q) measured by a Venturi meter for an ideal fluid?",
+  "options": [
+    "\\(Q=\\frac{A_1 A_2\\sqrt{2gH}}{A_1+A_2}\\)",
+    "\\(Q=\\frac{A_1 A_2\\sqrt{2gH}}{\\sqrt{A_1^2-A_2^2}}\\)",
+    "\\(Q=\\frac{A_1 A_2\\sqrt{2gH}}{A_1-A_2}\\)",
+    "\\(Q=A_2\\sqrt{\\frac{2gH}{A_1}}\\)"
+  ],
+  "answer": 1,
+  "explanation": ""
+},
   {
     "id": 10,
     "question": "Which of the following terms refers to the radial distance between the pitch circle and the top of a tooth?",
