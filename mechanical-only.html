@@ -45,18 +45,6 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 sub{font-size:.75em;vertical-align:sub;line-height:0}
 </style>
 
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)'], ['$', '$']],
-    displayMath: [['\\[', '\\]']]
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  },
-  startup: { typeset: false }
-};
-</script>
 
 
 </head>
@@ -288,14 +276,24 @@ function formatText(value){
   return escapeHtml(part).replace(/m_dot_a/g,"m&#775;<sub>a</sub>").replace(/m_dot/g,"m&#775;").replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");
  }).join("");
 }
-let mathJaxLoadPromise=null;
-function hasMath(element){
- return !!element && /\\\\\\(|\\\\\\[|\$[^\$]+\$/.test(element.textContent||"");
+let mathJaxLoadPromise = null;
+function hasMathMarkup(element){
+ const text = element ? (element.innerText || element.textContent || "") : "";
+ return /\\\(|\\\[|\$[^$]+\$/.test(text);
 }
-function ensureMathJax(){
+function loadMathJaxOnDemand(){
  if(window.MathJax && window.MathJax.typesetPromise) return Promise.resolve();
  if(mathJaxLoadPromise) return mathJaxLoadPromise;
- mathJaxLoadPromise=new Promise((resolve,reject)=>{
-  const script=document.createElement("script");
-  script.src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
-  scrip
+ window.MathJax = {
+  tex: {
+   inlineMath: [['\\(', '\\)'], ['$', '$']],
+   displayMath: [['\\[', '\\]']]
+  },
+  options: {
+   skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  startup: { typeset: false }
+ };
+ mathJaxLoadPromise = new Promise((resolve, reject)=>{
+  const script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net
