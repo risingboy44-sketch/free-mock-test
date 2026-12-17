@@ -57,7 +57,7 @@ window.MathJax = {
   startup: { typeset: false }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
 
 </head>
 <body>
@@ -288,13 +288,14 @@ function formatText(value){
   return escapeHtml(part).replace(/m_dot_a/g,"m&#775;<sub>a</sub>").replace(/m_dot/g,"m&#775;").replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");
  }).join("");
 }
-async function typesetMath(element){
- if(!element || !window.MathJax) return;
- try{
-  await MathJax.startup.promise;
-  await MathJax.typesetPromise([element]);
- }catch(error){console.warn("Math rendering failed:",error);}
+let mathJaxLoadPromise=null;
+function hasMath(element){
+ return !!element && /\\\\\\(|\\\\\\[|\$[^\$]+\$/.test(element.textContent||"");
 }
-
-$("startBtn").addEventListener("click",startTest);
-$("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();s
+function ensureMathJax(){
+ if(window.MathJax && window.MathJax.typesetPromise) return Promise.resolve();
+ if(mathJaxLoadPromise) return mathJaxLoadPromise;
+ mathJaxLoadPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
+  scrip
