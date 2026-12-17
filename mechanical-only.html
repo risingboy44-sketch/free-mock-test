@@ -44,6 +44,21 @@ button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue2);
 @media(max-width:420px){header h1{font-size:21px}.testbar{font-size:16px;padding:13px 18px}.testbar .timer{font-size:22px}.palettegrid{grid-template-columns:repeat(6,1fr)}button{padding:10px 11px}}
 sub{font-size:.75em;vertical-align:sub;line-height:0}
 </style>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
 </head>
 <body>
 <header><h1>Mechanical Only CBT Mock Test</h1><small>Computer Based Test Practice</small></header>
@@ -189,7 +204,7 @@ function startTest(){clearProgress();questions=shuffle(bankQuestions).slice(0,TO
 function showQuestion(i){current=i;visited[i]=true;saveProgress();const q=questions[i];$("qNumber").textContent=`Question ${i+1} of ${TOTAL}`;$("qMeta").textContent=`Question No. ${i+1}`;$("questionText").innerHTML=formatText(q.question);
  const box=$("options");box.innerHTML="";
  q.options.forEach((opt,k)=>{const label=document.createElement("label");label.className="option"+(answers[i]===k?" selected":"");const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[i]===k;radio.addEventListener("change",()=>{answers[current]=k;renderOptions();updateCounts();renderPalette();saveProgress();});const text=document.createElement("span");text.innerHTML=`${String.fromCharCode(65+k)}. ${formatText(opt)}`;label.append(radio,text);box.append(label);});
- $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===TOTAL-1;renderPalette();updateCounts();}
+ $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===TOTAL-1;renderPalette();updateCounts();typesetMath($("questionText"));typesetMath($("options"));}
 function renderOptions(){const labels=$("options").querySelectorAll(".option");labels.forEach((el,k)=>{el.classList.toggle("selected",answers[current]===k);el.querySelector("input").checked=answers[current]===k;});}
 function statusOf(i){if(marked[i])return "review";if(answers[i]!==null)return "answered";if(visited[i])return "notanswered";return "notvisited";}
 function renderPalette(){const p=$("palette");p.innerHTML="";for(let i=0;i<TOTAL;i++){const b=document.createElement("button");b.className="pbtn "+statusOf(i)+(i===current?" current":"");b.textContent=i+1;b.addEventListener("click",()=>showQuestion(i));p.append(b);}}
@@ -204,9 +219,23 @@ function submitTest(auto=false){if(submitted)return;const unanswered=answers.fil
  $("score").textContent=score.toFixed(2);$("accuracy").textContent=accuracy.toFixed(2)+"%";$("correctResult").textContent=correct;$("wrongResult").textContent=wrong;$("unattemptedResult").textContent=unattempted;
  const used=DURATION_SECONDS-remaining;$("timeUsed").textContent=String(Math.floor(used/60)).padStart(2,"0")+":"+String(used%60).padStart(2,"0");
 }
-function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidden");if(!box.dataset.loaded){box.innerHTML=questions.map((q,i)=>{const chosen=answers[i]===null?"Not attempted":String.fromCharCode(65+answers[i])+". "+q.options[answers[i]];const correct=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];const cleanExplanation=q.explanation?String(q.explanation).replace(/Option\s*\d+\s+is\s+marked\s+correct\s+in\s+the\s+PDF\.?/gi,"").trim():"";const explanation=cleanExplanation?`<p>${formatText(cleanExplanation)}</p>`:"";return `<div class="reviewitem"><b>Q${i+1}. ${formatText(q.question)}</b><p>Your answer: <span class="${answers[i]===q.answer?"correcttxt":"wrongtxt"}">${formatText(chosen)}</span></p><p>Correct answer: <span class="correcttxt">${formatText(correct)}</span></p>${explanation}</div>`;}).join("");box.dataset.loaded="1";}}
+function reviewAnswers(){const box=$("answerReview");box.classList.toggle("hidden");if(!box.dataset.loaded){box.innerHTML=questions.map((q,i)=>{const chosen=answers[i]===null?"Not attempted":String.fromCharCode(65+answers[i])+". "+q.options[answers[i]];const correct=String.fromCharCode(65+q.answer)+". "+q.options[q.answer];const cleanExplanation=q.explanation?String(q.explanation).replace(/Option\s*\d+\s+is\s+marked\s+correct\s+in\s+the\s+PDF\.?/gi,"").trim():"";const explanation=cleanExplanation?`<p>${formatText(cleanExplanation)}</p>`:"";return `<div class="reviewitem"><b>Q${i+1}. ${formatText(q.question)}</b><p>Your answer: <span class="${answers[i]===q.answer?"correcttxt":"wrongtxt"}">${formatText(chosen)}</span></p><p>Correct answer: <span class="correcttxt">${formatText(correct)}</span></p>${explanation}</div>`;}).join("");box.dataset.loaded="1";typesetMath(box);}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function formatText(value){return escapeHtml(value).replace(/m_dot_a/g,"m&#775;<sub>a</sub>").replace(/m_dot/g,"m&#775;").replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");}
+function formatText(value){
+ const raw=String(value);
+ const parts=raw.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$[^$]*\$)/g);
+ return parts.map(part=>{
+  if(part.startsWith("\\(")||part.startsWith("\\[")||part.startsWith("$")) return escapeHtml(part);
+  return escapeHtml(part).replace(/m_dot_a/g,"m&#775;<sub>a</sub>").replace(/m_dot/g,"m&#775;").replace(/_([A-Za-z0-9]+)/g,"<sub>$1</sub>");
+ }).join("");
+}
+async function typesetMath(element){
+ if(!element || !window.MathJax) return;
+ try{
+  await MathJax.startup.promise;
+  await MathJax.typesetPromise([element]);
+ }catch(error){console.warn("Math rendering failed:",error);}
+}
 $("startBtn").addEventListener("click",startTest);
 $("clearBtn").addEventListener("click",()=>{answers[current]=null;renderOptions();updateCounts();renderPalette();saveProgress();});
 $("prevBtn").addEventListener("click",()=>showQuestion(current-1));
